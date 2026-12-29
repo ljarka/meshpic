@@ -23,7 +23,9 @@ Kolejność zaczyna od ryzyka. Po każdym etapie jest **bramka**: decyduje wła�
   `vectors/` i zamrożenie formatu po bramce 1.
 - [x] **T-105. Opisy z modelu.** `gemma4:e4b-mlx`, ok. 0,5 s na zdjęcie na Macu. Zdarzają się błędy (biało-bury kot jako
   „tabby”), więc nadawca musi móc poprawić opis.
-- [ ] **T-106. Generowanie.** Na Macu LCM Dreamshaper v7 (SD 1.5, MIT), 8 kroków, ok. 1–2 s. Na telefonie jeszcze nie.
+- [ ] **T-106. Generowanie.** Na Macu LCM Dreamshaper v7 (SD 1.5, MIT), 8 kroków, ok. 1–2 s. Na telefonie
+  (`lab/phone.py`, Snapdragon SM7750, Absolute Reality w wersji CPU/GPU, 10 kroków): **59, 60 i 118 s** na obraz,
+  trzy obrazy z zestawu oceny, jakość na oko podobna do Maca. Został pomiar NPU (Hexagon V73).
 - [ ] **T-107. Raport.** Ślepy test (`lab/page.py`), osoba 1, 2026-12-29: **8 z 10** rozpoznanych, obraz lepszy od
   plamki **10 z 10**. Pomyłki: oba zdjęcia jedzenia. Brakuje drugiej osoby.
 
