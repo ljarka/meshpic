@@ -20,7 +20,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "agentic-app-template"
+rootProject.name = "meshpic"
 include(":app")
 include(":core:model")
 include(":core:ui")
