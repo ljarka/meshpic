@@ -24,7 +24,7 @@ meshtastic = "0.11.1"
 kotlinMetadata = "2.5.0"
 jserialcomm = "2.11.4"
 # optional
-retrofit = "2.11.0"
+retrofit = "3.0.0"
 okhttp = "5.5.1"
 room = "2.8.5"
 datastore = "1.3.0"
