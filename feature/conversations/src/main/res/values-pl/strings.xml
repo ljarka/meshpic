@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="conversations_title">Rozmowy</string>
+    <string name="conversations_private">Prywatne</string>
+    <string name="conversations_private_hint">Czytają tylko ich uczestnicy</string>
+    <string name="conversations_private_empty">Wybierz kogoś w zakładce „Ludzie”, żeby do niego napisać.</string>
+    <string name="conversations_open">Otwarte</string>
+    <string name="conversations_open_hint">Może je czytać każdy, kto ma w okolicy radio</string>
+    <string name="conversations_nearby">Wszyscy w okolicy</string>
+    <string name="conversations_channel">Kanał %1$d</string>
+    <string name="conversations_no_messages">Nie ma jeszcze wiadomości</string>
+    <string name="conversations_mine">Ty: %1$s</string>
+    <string name="conversations_notify">Chcesz wiedzieć, gdy ktoś do Ciebie napisze, także przy zamkniętej aplikacji?</string>
+    <string name="conversations_notify_yes">Powiadamiaj</string>
+    <string name="conversations_notify_no">Nie teraz</string>
+</resources>

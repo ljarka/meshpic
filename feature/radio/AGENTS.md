@@ -1,6 +1,6 @@
 # :feature:radio — AGENTS.md
 
-Find a radio over Bluetooth, connect, show its channels and the nodes it heard. Read only.
+First run: welcome, find the radio, connect. Later: the radio tab, the one place for technical details.
 
 | File | Purpose |
 |---|---|
@@ -10,7 +10,7 @@ Find a radio over Bluetooth, connect, show its channels and the nodes it heard. 
 | `RadioPermissions.kt` | Which runtime permissions this Android version needs |
 
 - Searching runs only while the screen is visible and no radio is connected.
-- Leaving the app for good disconnects, so another app can use the radio.
+- The connection outlives this screen (`RadioService` in `:app`); only "Disconnect" ends it.
 - Texts in English (`values`) and Polish (`values-pl`): change both.
 
 ```bash

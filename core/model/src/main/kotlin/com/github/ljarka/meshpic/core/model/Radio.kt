@@ -1,6 +1,7 @@
 package com.github.ljarka.meshpic.core.model
 
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 
 /** A radio seen over Bluetooth and not connected yet. */
@@ -33,6 +34,10 @@ data class MeshNode(
     val lastHeardEpochSeconds: Long?,
     /** 0 = heard directly, null = unknown. */
     val hopsAway: Int?,
+    /** Up to four letters, or an emoji. */
+    val shortName: String? = null,
+    /** Reads messages, and its key is known, so a direct message to it can be private. */
+    val canReceiveDirect: Boolean = false,
 )
 
 /** What the connected radio reports. */
@@ -57,6 +62,16 @@ sealed interface RadioState {
     data class Failed(val reason: RadioFailure) : RadioState
 }
 
+/** What a person needs to know about the connection. */
+enum class RadioLink { CONNECTED, CONNECTING, OFFLINE }
+
+val RadioState.link: RadioLink
+    get() = when (this) {
+        is RadioState.Connected -> if (reconnecting) RadioLink.CONNECTING else RadioLink.CONNECTED
+        RadioState.Connecting -> RadioLink.CONNECTING
+        RadioState.Disconnected, is RadioState.Failed -> RadioLink.OFFLINE
+    }
+
 enum class RadioFailure { BLUETOOTH_OFF, NOT_REACHABLE, UNSUPPORTED_FIRMWARE }
 
 /**
@@ -72,11 +87,24 @@ interface RadioRepository {
 
     fun connect(address: String)
 
+    /** True once a connection succeeded, also after a restart of the app. */
+    val hasKnownRadio: StateFlow<Boolean>
+
+    /** The owner disconnected on purpose, so the app shouldn't connect by itself. */
+    val isPaused: Boolean
+
+    /** Connects to the last radio. Returns false when there is none. */
+    fun reconnect(): Boolean
+
+    /** Messages as they arrive, each once. Not replayed. */
+    val newMessages: SharedFlow<IncomingMessage>
+
     /**
-     * Sends a text of up to [MAX_TEXT_BYTES] to everybody on the channel and records it, with its fate,
-     * in [MessageStore]. Without a connection, or without that channel in the radio, it isn't transmitted.
+     * Sends a text of up to [MAX_TEXT_BYTES] to a channel, or to one person when [conversationId] is
+     * a [MeshNode.id], and records it with its fate in [MessageStore]. It isn't transmitted without a
+     * connection, without that channel in the radio, or when a direct message couldn't be private.
      */
-    suspend fun send(channelId: String, text: String)
+    suspend fun send(conversationId: String, text: String)
 
     /** Frees the radio, so another app can use it. */
     fun disconnect()

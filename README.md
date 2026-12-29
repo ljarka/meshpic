@@ -18,9 +18,11 @@ The receiver doesn't get your photo but an AI's idea of it, and the app will alw
 | Find and connect to a radio over Bluetooth | |
 | Channels and how private each one is | Creating and sharing channels |
 | Text messages on channels, kept on the phone | Pictures, with AI models downloaded after install |
-| Nodes heard, battery, firmware | Direct messages, receiving in the background |
+| Private messages to one person, always encrypted | |
+| Receiving in the background, with notifications | |
+| Who is around, battery, radio software | |
 
-The app changes no settings on the radio. Direct messages that arrive while it is connected are skipped for now. A radio talks to one Bluetooth app at a time, so
+The app changes no settings on the radio. A radio talks to one Bluetooth app at a time, so
 disconnect it in the official app first.
 
 ## Build

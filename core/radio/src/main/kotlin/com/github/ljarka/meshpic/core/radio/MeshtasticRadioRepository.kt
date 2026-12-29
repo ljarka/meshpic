@@ -16,11 +16,15 @@ import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -39,11 +43,13 @@ import org.meshtastic.sdk.SendFailure
 import org.meshtastic.sdk.SendState
 import org.meshtastic.sdk.asText
 import org.meshtastic.sdk.nodeMap
+import org.meshtastic.sdk.sendDirectMessageEncrypted
 import org.meshtastic.sdk.textMessages
 import org.meshtastic.sdk.transport.ble.BleAdapterUnavailableException
 import org.meshtastic.sdk.transport.ble.BleScanner
 
 private const val MILLIS_IN_SECOND = 1000
+private const val NEW_MESSAGES_BUFFER = 64
 private const val MAX_WAIT_IN_RADIO_SECONDS = 7 * 24 * 3600L
 
 /**
@@ -53,11 +59,20 @@ private const val MAX_WAIT_IN_RADIO_SECONDS = 7 * 24 * 3600L
 internal class MeshtasticRadioRepository(
     private val scope: CoroutineScope,
     private val messages: MessageStore,
+    private val memory: RadioMemory,
     private val nowEpochSeconds: () -> Long = { System.currentTimeMillis() / MILLIS_IN_SECOND },
     private val openTransport: (address: String) -> RadioTransport,
 ) : RadioRepository {
     private val mutableState = MutableStateFlow<RadioState>(RadioState.Disconnected)
     override val state: StateFlow<RadioState> = mutableState.asStateFlow()
+
+    private val mutableHasKnownRadio = MutableStateFlow(memory.address != null)
+    override val hasKnownRadio: StateFlow<Boolean> = mutableHasKnownRadio.asStateFlow()
+
+    override val isPaused: Boolean get() = memory.paused
+
+    private val mutableNewMessages = MutableSharedFlow<IncomingMessage>(extraBufferCapacity = NEW_MESSAGES_BUFFER)
+    override val newMessages: SharedFlow<IncomingMessage> = mutableNewMessages.asSharedFlow()
 
     private var session: Job? = null
 
@@ -74,6 +89,7 @@ internal class MeshtasticRadioRepository(
 
     @Synchronized
     override fun connect(address: String) {
+        memory.paused = false
         val previous = session
         mutableState.value = RadioState.Connecting
         session = scope.launch {
@@ -83,8 +99,15 @@ internal class MeshtasticRadioRepository(
         }
     }
 
+    override fun reconnect(): Boolean {
+        val address = memory.address ?: return false
+        connect(address)
+        return true
+    }
+
     @Synchronized
     override fun disconnect() {
+        memory.paused = true
         val previous = session ?: return
         session = scope.launch {
             previous.cancelAndJoin()
@@ -102,28 +125,30 @@ internal class MeshtasticRadioRepository(
                 .build()
             coroutineScope {
                 // Before connecting: the radio hands over waiting messages right away, once.
-                val incoming = launch(start = CoroutineStart.UNDISPATCHED) { client.storeTexts() }
+                launch(start = CoroutineStart.UNDISPATCHED) { client.storeTexts() }
                 client.connect()
                 connected = client
+                memory.address = address
+                mutableHasKnownRadio.value = true
+                launch { client.saveChannels() }
                 client.publishState()
-                incoming.cancel()
             }
         } catch (e: MeshtasticException) {
             mutableState.value = RadioState.Failed(e.toFailure())
+        } catch (_: SecurityException) {
+            // The Bluetooth permission was taken away in the system settings.
+            mutableState.value = RadioState.Failed(RadioFailure.NOT_REACHABLE)
         } finally {
             connected = null
             withContext(NonCancellable) { client?.disconnect() }
         }
     }
 
-    override suspend fun send(channelId: String, text: String) {
+    override suspend fun send(conversationId: String, text: String) {
         require(text.encodeToByteArray().size <= MAX_TEXT_BYTES) { "Text too long" }
-        val key = messages.addOutgoing(channelId, text, nowEpochSeconds())
-        // Looked up at the last moment: the slot may hold another channel by now.
-        val client = connected
-        val channel = client?.meshChannels()?.firstOrNull { it.id == channelId }
+        val key = messages.addOutgoing(conversationId, text, nowEpochSeconds())
         val handle = try {
-            channel?.let { client.sendText(text, channel = ChannelIndex(it.index)) }
+            connected?.transmit(conversationId, text)
         } catch (_: MeshtasticException) {
             null
         }
@@ -135,30 +160,54 @@ internal class MeshtasticRadioRepository(
         scope.launch { messages.setStatus(key, handle.finalStatus()) }
     }
 
+    /** The recipient is looked up at the last moment: a slot may hold another channel by now. */
+    private suspend fun RadioClient.transmit(conversationId: String, text: String): MessageHandle? {
+        val channel = meshChannels().firstOrNull { it.id == conversationId }
+        if (channel != null) return sendText(text, channel = ChannelIndex(channel.index))
+        val (nodeId, node) = nodeSnapshot().entries.firstOrNull { it.key.toString() == conversationId }
+            ?: return null
+        val person = node.toMeshNode()
+        // Without the person's key the radio could fall back to a channel anybody reads.
+        if (!person.canReceiveDirect) return null
+        messages.saveDirect(person.id, person.name)
+        return sendDirectMessageEncrypted(nodeId, text)
+    }
+
     private suspend fun RadioClient.storeTexts() {
         textMessages.buffer(Channel.UNLIMITED).collect { packet ->
-            val text = packet.asText()
-            // Direct messages have no screen yet, and must not show up on a channel.
-            if (text == null || packet.to != NodeId.BROADCAST.raw) return@collect
+            val text = packet.asText() ?: return@collect
+            val own = ownNode.filterNotNull().first().num
             channels.filterNotNull().first()
-            val channel = meshChannels().firstOrNull { it.index == packet.channel } ?: return@collect
             val sender = NodeId(packet.from)
-            val name = nodeMap().first()[sender]?.user?.long_name
-            messages.addIncoming(
-                IncomingMessage(
-                    channelId = channel.id,
-                    senderId = sender.toString(),
-                    senderName = name?.takeIf { it.isNotBlank() } ?: sender.toString(),
-                    packetId = packet.id,
-                    text = text,
-                    timeEpochSeconds = receivedAt(packet.rx_time ?: 0, nowEpochSeconds()),
-                ),
+            val name = nodeSnapshot()[sender]?.user?.long_name?.takeIf { it.isNotBlank() } ?: sender.toString()
+            val conversationId = when (packet.to) {
+                own -> sender.toString().also { messages.saveDirect(it, name) }
+
+                NodeId.BROADCAST.raw ->
+                    meshChannels().firstOrNull { it.index == packet.channel }?.id ?: return@collect
+
+                else -> return@collect
+            }
+            val message = IncomingMessage(
+                conversationId = conversationId,
+                senderId = sender.toString(),
+                senderName = name,
+                packetId = packet.id,
+                text = text,
+                timeEpochSeconds = receivedAt(packet.rx_time ?: 0, nowEpochSeconds()),
             )
+            if (messages.addIncoming(message)) mutableNewMessages.emit(message)
         }
     }
 
     private fun RadioClient.meshChannels() =
         meshChannels(channels.value.orEmpty(), configBundle.value?.configs?.firstNotNullOfOrNull { it.lora })
+
+    private suspend fun RadioClient.saveChannels() {
+        combine(channels.filterNotNull(), configBundle.filterNotNull()) { _, _ -> meshChannels() }
+            .distinctUntilChanged()
+            .collect { messages.saveChannels(it) }
+    }
 
     private suspend fun RadioClient.publishState() {
         combine(connection, ownNode, configBundle, channels, nodeMap()) { connection, own, config, channels, nodes ->

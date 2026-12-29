@@ -4,11 +4,14 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- A rounded square with a smaller square inside: a neutral "app" mark. -->
+    <!-- A message with a picture in it: hills under a sun. -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M40,34h28a6,6 0,0 1,6 6v28a6,6 0,0 1,-6 6h-28a6,6 0,0 1,-6 -6v-28a6,6 0,0 1,6 -6z" />
+        android:pathData="M34,36h40a6,6 0,0 1,6 6v24a6,6 0,0 1,-6 6h-24l-10,9v-9h-6a6,6 0,0 1,-6 -6v-24a6,6 0,0 1,6 -6z" />
     <path
-        android:fillColor="#3F51B5"
-        android:pathData="M46,46h16v16h-16z" />
+        android:fillColor="#006A60"
+        android:pathData="M36,66l10,-14l7,9l6,-7l13,12z" />
+    <path
+        android:fillColor="#E8735A"
+        android:pathData="M62,47a4,4 0,1 1,8 0a4,4 0,1 1,-8 0z" />
 </vector>

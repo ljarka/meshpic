@@ -8,6 +8,7 @@ dependencies {
     api(project(":core:model"))
     implementation(libs.meshtastic.core)
     implementation(libs.meshtastic.ble)
+    implementation(libs.androidx.core.ktx)
     ksp(libs.hilt.android.compiler)
     implementation(libs.hilt.android)
 

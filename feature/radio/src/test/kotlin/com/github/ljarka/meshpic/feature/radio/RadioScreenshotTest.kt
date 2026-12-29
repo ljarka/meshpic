@@ -3,7 +3,6 @@ package com.github.ljarka.meshpic.feature.radio
 import com.github.ljarka.meshpic.core.model.ChannelSecurity
 import com.github.ljarka.meshpic.core.model.FoundRadio
 import com.github.ljarka.meshpic.core.model.MeshChannel
-import com.github.ljarka.meshpic.core.model.MeshNode
 import com.github.ljarka.meshpic.core.model.RadioDetails
 import com.github.ljarka.meshpic.core.model.RadioFailure
 import com.github.ljarka.meshpic.core.testing.appPaparazzi
@@ -28,17 +27,11 @@ class RadioScreenshotTest {
             ),
             nodes = emptyList(),
         ),
-        nodes = listOf(
-            NodeRow(MeshNode("!00000001", "Hilltop relay", 1, 0), 0),
-            NodeRow(MeshNode("!00000002", "Anna", 1, 1), 12),
-            NodeRow(MeshNode("!00000003", "Old mill", 1, 4), 190),
-            NodeRow(MeshNode("!00000004", "!00000004", null, null), null),
-        ),
         reconnecting = false,
     )
 
     private fun shot(state: RadioUiState, dark: Boolean = false) =
-        paparazzi.snap(dark = dark) { RadioContent(state, {}, {}, {}, {}, {}) }
+        paparazzi.snap(dark = dark) { RadioContent(state, {}, {}, {}, {}) }
 
     @Test
     fun permission() = shot(RadioUiState.PermissionNeeded)

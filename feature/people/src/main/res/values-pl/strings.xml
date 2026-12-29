@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="people_title">Ludzie</string>
+    <string name="people_recent">Słyszani w ostatniej dobie (%1$d)</string>
+    <string name="people_earlier">Słyszani wcześniej (%1$d)</string>
+    <string name="people_empty_title">Jeszcze nikogo nie słychać</string>
+    <string name="people_empty_body">Ludzie pojawią się tu, gdy Twoje radio ich usłyszy. Pomaga miejsce przy oknie.</string>
+    <string name="people_direct">słychać bezpośrednio</string>
+    <string name="people_write">Napisz wiadomość</string>
+    <string name="people_now">przed chwilą</string>
+    <string name="people_minutes">%1$d min temu</string>
+    <string name="people_hours">%1$d godz. temu</string>
+    <string name="people_days">%1$d dni temu</string>
+    <plurals name="people_through">
+        <item quantity="one">przez %1$d radio</item>
+        <item quantity="few">przez %1$d radia</item>
+        <item quantity="many">przez %1$d radiów</item>
+        <item quantity="other">przez %1$d radia</item>
+    </plurals>
+</resources>

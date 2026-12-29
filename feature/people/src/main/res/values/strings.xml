@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="people_title">People</string>
+    <string name="people_recent">Heard today (%1$d)</string>
+    <string name="people_earlier">Heard earlier (%1$d)</string>
+    <string name="people_empty_title">Nobody here yet</string>
+    <string name="people_empty_body">People appear here once your radio hears them. A place by the window helps.</string>
+    <string name="people_direct">heard directly</string>
+    <string name="people_write">Write a message</string>
+    <string name="people_now">just now</string>
+    <string name="people_minutes">%1$d min ago</string>
+    <string name="people_hours">%1$d h ago</string>
+    <string name="people_days">%1$d d ago</string>
+    <plurals name="people_through">
+        <item quantity="one">through %1$d radio</item>
+        <item quantity="other">through %1$d radios</item>
+    </plurals>
+</resources>

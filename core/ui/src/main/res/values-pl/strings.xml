@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_unknown_person">Nieznane radio %1$s</string>
+    <string name="ui_radio_offline">Brak połączenia z radiem</string>
+    <string name="ui_radio_connecting">Łączę się z radiem…</string>
+    <string name="ui_radio_connect">Połącz</string>
+    <string name="ui_yesterday">wczoraj</string>
+</resources>

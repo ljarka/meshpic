@@ -10,10 +10,10 @@ enum class MessageStatus {
     RECEIVED,
     SENDING,
 
-    /** Another radio was heard passing it on. */
+    /** Channel: another radio was heard passing it on. Direct message: the radio reported success. */
     CONFIRMED,
 
-    /** Transmitted, but no other radio was heard passing it on. */
+    /** Transmitted, but nothing came back. */
     UNCONFIRMED,
 
     /** Never transmitted. */
@@ -29,8 +29,23 @@ data class ChatMessage(
     val status: MessageStatus,
 )
 
+/** A channel, or a direct exchange with one person. */
+data class Conversation(
+    /** [MeshChannel.id], or [MeshNode.id] for a direct exchange. */
+    val id: String,
+    val name: String,
+    val isDirect: Boolean,
+    /** Only the people in it can read it. */
+    val isPrivate: Boolean,
+    /** The radio's main public channel, where everybody around is. */
+    val isNearby: Boolean,
+    val slot: Int,
+    val last: ChatMessage?,
+    val unread: Int,
+)
+
 data class IncomingMessage(
-    val channelId: String,
+    val conversationId: String,
     val senderId: String,
     val senderName: String,
     /** Given by the sender's radio; together with [senderId] it recognises a repeated delivery. */
@@ -39,16 +54,27 @@ data class IncomingMessage(
     val timeEpochSeconds: Long,
 )
 
-/** Message history on the phone. Implemented by `:core:database`. */
+/** Conversations and messages on the phone, also without a radio. Implemented by `:core:database`. */
 interface MessageStore {
-    /** Oldest first. */
-    fun messages(channelId: String): Flow<List<ChatMessage>>
+    /** Most recently active first. */
+    fun conversations(): Flow<List<Conversation>>
 
-    /** A message already stored is ignored. */
-    suspend fun addIncoming(message: IncomingMessage)
+    /** Oldest first. */
+    fun messages(conversationId: String): Flow<List<ChatMessage>>
+
+    suspend fun markRead(conversationId: String)
+
+    /** The channels the radio has now. One that is gone stays only if it has messages. */
+    suspend fun saveChannels(channels: List<MeshChannel>)
+
+    /** Starts a direct exchange, or updates the person's name in an existing one. */
+    suspend fun saveDirect(nodeId: String, name: String)
+
+    /** Returns false for a message already stored. */
+    suspend fun addIncoming(message: IncomingMessage): Boolean
 
     /** Stores the owner's message as [MessageStatus.SENDING] and returns its key. */
-    suspend fun addOutgoing(channelId: String, text: String, timeEpochSeconds: Long): Long
+    suspend fun addOutgoing(conversationId: String, text: String, timeEpochSeconds: Long): Long
 
     suspend fun setStatus(key: Long, status: MessageStatus)
 }

@@ -1,10 +1,10 @@
 package com.github.ljarka.meshpic.feature.chat
 
-import com.github.ljarka.meshpic.core.model.ChannelSecurity
 import com.github.ljarka.meshpic.core.model.ChatMessage
 import com.github.ljarka.meshpic.core.model.MessageStatus
 import com.github.ljarka.meshpic.core.testing.appPaparazzi
 import com.github.ljarka.meshpic.core.testing.snap
+import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
 import org.junit.Rule
@@ -15,6 +15,8 @@ class ChatScreenshotTest {
     val paparazzi = appPaparazzi()
 
     private val time = LocalDateTime.of(2026, 1, 1, 12, 0).atZone(ZoneId.systemDefault()).toEpochSecond()
+
+    private val today = LocalDate.of(2026, 1, 1)
 
     private val messages = listOf(
         ChatMessage(1, "Anyone at the lake?", "Anna", time, MessageStatus.RECEIVED),
@@ -35,14 +37,14 @@ class ChatScreenshotTest {
     }
 
     @Test
-    fun conversation() = shot(ChatUiState("family", messages, ChannelSecurity.PRIVATE))
+    fun conversation() = shot(ChatUiState("family", today, messages, ChatAccess.MEMBERS))
 
     @Test
-    fun conversationDark() = shot(ChatUiState("family", messages, ChannelSecurity.PRIVATE), dark = true)
+    fun conversationDark() = shot(ChatUiState("family", today, messages, ChatAccess.MEMBERS), dark = true)
 
     @Test
-    fun emptyPublicChannel() = shot(ChatUiState("MediumFast", emptyList(), ChannelSecurity.PUBLIC_KEY))
+    fun emptyPublicChannel() = shot(ChatUiState("Everyone nearby", today, emptyList(), ChatAccess.EVERYONE))
 
     @Test
-    fun disconnected() = shot(ChatUiState("family", messages.take(1), null))
+    fun disconnected() = shot(ChatUiState("family", today.plusDays(1), messages.take(1)))
 }

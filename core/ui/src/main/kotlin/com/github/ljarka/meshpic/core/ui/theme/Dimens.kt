@@ -9,4 +9,5 @@ object Dimens {
     val SpaceM = 16.dp
     val SpaceL = 24.dp
     val SpaceXl = 32.dp
+    val Avatar = 48.dp
 }

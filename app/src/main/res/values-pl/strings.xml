@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_conversations">Rozmowy</string>
+    <string name="tab_people">Ludzie</string>
+    <string name="tab_radio">Radio</string>
+    <string name="notification_connection">Połączenie z radiem</string>
+    <string name="notification_messages">Nowe wiadomości</string>
+    <string name="notification_connected">Połączono z radiem</string>
+    <string name="notification_connecting">Łączę się z radiem…</string>
+    <string name="notification_disconnect">Rozłącz</string>
+</resources>

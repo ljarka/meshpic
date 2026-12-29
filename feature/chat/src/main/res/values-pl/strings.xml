@@ -1,16 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="chat_back">Wstecz</string>
-    <string name="chat_not_connected">Radio niepołączone</string>
-    <string name="chat_private">Klucz prywatny</string>
-    <string name="chat_public">Każdy może to czytać</string>
+    <string name="chat_one_person">Czytacie to tylko Wy dwoje</string>
+    <string name="chat_members">Czytają to tylko osoby z tego kanału</string>
+    <string name="chat_everyone">Może to czytać każdy w okolicy</string>
+    <string name="chat_not_connected">Brak połączenia z radiem</string>
+    <string name="chat_channel_gone">Twoje radio nie ma już tego kanału</string>
+    <string name="chat_no_key">Do tego radia nie da się jeszcze pisać prywatnie</string>
     <string name="chat_empty_title">Nie ma jeszcze wiadomości</string>
-    <string name="chat_empty_body">Wiadomości przychodzą, gdy Meshpic jest połączony z radiem.</string>
+    <string name="chat_empty_body">Napisz pierwszą.</string>
     <string name="chat_hint">Wiadomość</string>
     <string name="chat_send">Wyślij</string>
-    <string name="chat_too_long">Za długa na jeden pakiet</string>
+    <string name="chat_too_long">Za długa, skróć ją trochę</string>
     <string name="chat_status_sending">wysyłam…</string>
-    <string name="chat_status_confirmed">przekazana przez inne radio</string>
-    <string name="chat_status_unconfirmed">wysłana, bez potwierdzenia</string>
+    <string name="chat_status_confirmed">wysłana, odebrało ją inne radio</string>
+    <string name="chat_status_unconfirmed">wysłana, ale żadne radio nie odpowiedziało</string>
     <string name="chat_status_not_sent">niewysłana</string>
 </resources>

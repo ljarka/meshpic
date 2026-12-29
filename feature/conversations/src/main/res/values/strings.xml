@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="conversations_title">Conversations</string>
+    <string name="conversations_private">Private</string>
+    <string name="conversations_private_hint">Only the people in them can read these</string>
+    <string name="conversations_private_empty">Pick somebody in “People” to write to them.</string>
+    <string name="conversations_open">Open</string>
+    <string name="conversations_open_hint">Anyone with a radio nearby can read these</string>
+    <string name="conversations_nearby">Everyone nearby</string>
+    <string name="conversations_channel">Channel %1$d</string>
+    <string name="conversations_no_messages">No messages yet</string>
+    <string name="conversations_mine">You: %1$s</string>
+    <string name="conversations_notify">Want to know when somebody writes to you, even with the app closed?</string>
+    <string name="conversations_notify_yes">Notify me</string>
+    <string name="conversations_notify_no">Not now</string>
+</resources>

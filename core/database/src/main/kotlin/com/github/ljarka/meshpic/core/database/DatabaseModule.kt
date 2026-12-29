@@ -15,6 +15,10 @@ import javax.inject.Singleton
 internal object DatabaseModule {
     @Provides
     @Singleton
-    fun messageStore(@ApplicationContext context: Context): MessageStore =
-        RoomMessageStore(Room.databaseBuilder(context, MeshpicDatabase::class.java, "meshpic.db").build().messages())
+    fun messageStore(@ApplicationContext context: Context): MessageStore = RoomMessageStore(
+        Room.databaseBuilder(context, MeshpicDatabase::class.java, "meshpic.db")
+            .addMigrations(MIGRATION_1_2)
+            .build()
+            .messages(),
+    )
 }

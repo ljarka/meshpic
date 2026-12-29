@@ -3,14 +3,11 @@ package com.github.ljarka.meshpic.feature.radio
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.github.ljarka.meshpic.core.model.FoundRadio
-import com.github.ljarka.meshpic.core.model.MeshNode
 import com.github.ljarka.meshpic.core.model.RadioDetails
 import com.github.ljarka.meshpic.core.model.RadioFailure
 import com.github.ljarka.meshpic.core.model.RadioRepository
 import com.github.ljarka.meshpic.core.model.RadioState
-import com.github.ljarka.meshpic.core.model.TimeSource
 import dagger.hilt.android.lifecycle.HiltViewModel
-import java.time.ZoneId
 import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -36,16 +33,12 @@ sealed interface RadioUiState {
 
     data object Connecting : RadioUiState
 
-    data class Connected(val details: RadioDetails, val nodes: List<NodeRow>, val reconnecting: Boolean) :
-        RadioUiState
+    data class Connected(val details: RadioDetails, val reconnecting: Boolean) : RadioUiState
 }
-
-data class NodeRow(val node: MeshNode, val minutesAgo: Long?)
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
-class RadioViewModel @Inject constructor(private val repository: RadioRepository, private val timeSource: TimeSource) :
-    ViewModel() {
+class RadioViewModel @Inject constructor(private val repository: RadioRepository) : ViewModel() {
     private val permitted = MutableStateFlow(false)
     private val searchAttempt = MutableStateFlow(0)
 
@@ -55,7 +48,7 @@ class RadioViewModel @Inject constructor(private val repository: RadioRepository
             .flatMapLatest { (permitted, radio) ->
                 when {
                     !permitted -> flowOf(RadioUiState.PermissionNeeded)
-                    radio is RadioState.Connected -> flowOf(radio.toUiState())
+                    radio is RadioState.Connected -> flowOf(RadioUiState.Connected(radio.details, radio.reconnecting))
                     radio is RadioState.Connecting -> flowOf(RadioUiState.Connecting)
                     else -> search((radio as? RadioState.Failed)?.reason)
                 }
@@ -72,23 +65,12 @@ class RadioViewModel @Inject constructor(private val repository: RadioRepository
 
     fun onSearchAgain() = searchAttempt.update { it + 1 }
 
-    override fun onCleared() = repository.disconnect()
-
     private fun search(failure: RadioFailure?): Flow<RadioUiState> = repository.scan()
         .onStart { emit(emptyList()) }
         .map<List<FoundRadio>, RadioUiState> { RadioUiState.Searching(it, failure) }
         .catch { emit(RadioUiState.SearchFailed) }
 
-    private fun RadioState.Connected.toUiState(): RadioUiState {
-        val now = timeSource.now().atZone(ZoneId.systemDefault()).toEpochSecond()
-        val rows = details.nodes.map { node ->
-            NodeRow(node, node.lastHeardEpochSeconds?.let { (now - it).coerceAtLeast(0) / SECONDS_IN_MINUTE })
-        }
-        return RadioUiState.Connected(details, rows, reconnecting)
-    }
-
     private companion object {
         const val STOP_AFTER_MS = 5_000L
-        const val SECONDS_IN_MINUTE = 60
     }
 }

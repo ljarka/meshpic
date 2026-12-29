@@ -48,6 +48,8 @@ dependencies {
     implementation(project(":core:ui"))
     // Features: the app shell is the only module allowed to depend on them.
     // scripts/new-feature.sh adds new ones below this line.
+    implementation(project(":feature:people"))
+    implementation(project(":feature:conversations"))
     implementation(project(":feature:chat"))
     implementation(project(":feature:radio"))
 
@@ -58,6 +60,8 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.material.icons.core)
     implementation(libs.navigation.compose)
     implementation(libs.kotlin.serialization.json)
     implementation(platform(libs.androidx.compose.bom))

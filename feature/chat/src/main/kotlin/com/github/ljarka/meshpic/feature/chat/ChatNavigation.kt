@@ -7,7 +7,7 @@ import kotlinx.serialization.Serializable
 
 /** Navigation contract of this feature: `:app` adds [chatScreen] to its NavHost. */
 @Serializable
-data class ChatRoute(val channelId: String, val channelName: String)
+data class ChatRoute(val conversationId: String, val name: String)
 
 fun NavGraphBuilder.chatScreen(onBack: () -> Unit) {
     composable<ChatRoute> { ChatScreen(it.toRoute<ChatRoute>(), onBack) }

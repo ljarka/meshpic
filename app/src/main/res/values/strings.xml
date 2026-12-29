@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Meshpic</string>
+    <string name="app_name" translatable="false">Meshpic</string>
+    <string name="tab_conversations">Conversations</string>
+    <string name="tab_people">People</string>
+    <string name="tab_radio">Radio</string>
+    <string name="notification_connection">Radio connection</string>
+    <string name="notification_messages">New messages</string>
+    <string name="notification_connected">Connected to your radio</string>
+    <string name="notification_connecting">Connecting to your radio…</string>
+    <string name="notification_disconnect">Disconnect</string>
 </resources>

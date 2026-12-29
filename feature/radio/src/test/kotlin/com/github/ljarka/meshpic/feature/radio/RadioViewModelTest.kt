@@ -1,16 +1,14 @@
 package com.github.ljarka.meshpic.feature.radio
 
 import com.github.ljarka.meshpic.core.model.FoundRadio
-import com.github.ljarka.meshpic.core.model.MeshNode
-import com.github.ljarka.meshpic.core.model.RadioDetails
+import com.github.ljarka.meshpic.core.model.IncomingMessage
 import com.github.ljarka.meshpic.core.model.RadioFailure
 import com.github.ljarka.meshpic.core.model.RadioRepository
 import com.github.ljarka.meshpic.core.model.RadioState
-import java.time.LocalDateTime
-import java.time.ZoneId
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.launch
@@ -21,7 +19,6 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
@@ -34,6 +31,12 @@ class RadioViewModelTest {
         var scans = 0
         var connectedTo: String? = null
 
+        override val hasKnownRadio = MutableStateFlow(true)
+        override val isPaused = false
+        override val newMessages = MutableSharedFlow<IncomingMessage>()
+
+        override fun reconnect() = true
+
         override fun scan(): Flow<List<FoundRadio>> = flow {
             scans++
             scanError?.let { throw it }
@@ -44,16 +47,15 @@ class RadioViewModelTest {
             connectedTo = address
         }
 
-        override suspend fun send(channelId: String, text: String) = Unit
+        override suspend fun send(conversationId: String, text: String) = Unit
 
         override fun disconnect() {
             state.value = RadioState.Disconnected
         }
     }
 
-    private val now = LocalDateTime.of(2026, 1, 1, 12, 0)
     private val radio = FakeRadio()
-    private val viewModel by lazy { RadioViewModel(radio) { now } }
+    private val viewModel by lazy { RadioViewModel(radio) }
 
     @Before
     fun setUp() = Dispatchers.setMain(UnconfinedTestDispatcher())
@@ -100,21 +102,5 @@ class RadioViewModelTest {
         viewModel.onPermissionResult(true)
         radio.state.value = RadioState.Failed(RadioFailure.NOT_REACHABLE)
         assertEquals(RadioUiState.Searching(emptyList(), RadioFailure.NOT_REACHABLE), viewModel.uiState.value)
-    }
-
-    @Test
-    fun connectedShowsHowLongAgoNodesWereHeard() = runTest {
-        show()
-        viewModel.onPermissionResult(true)
-        val epoch = now.atZone(ZoneId.systemDefault()).toEpochSecond()
-        val nodes = listOf(
-            MeshNode("a", "a", epoch - 125, 0),
-            MeshNode("ahead", "clock ahead", epoch + 500, 1),
-            MeshNode("never", "never", null, null),
-        )
-        radio.state.value = RadioState.Connected(RadioDetails("Me", null, null, false, emptyList(), nodes))
-        val state = viewModel.uiState.value
-        assertTrue(state is RadioUiState.Connected)
-        assertEquals(listOf(2L, 0L, null), (state as RadioUiState.Connected).nodes.map { it.minutesAgo })
     }
 }

@@ -18,6 +18,7 @@ import org.meshtastic.sdk.effectivePsk
 import org.meshtastic.sdk.toBatteryStatus
 
 private const val PRIVATE_KEY_MIN_BYTES = 16
+private const val PUBLIC_KEY_BYTES = 32
 private const val CHANNEL_ID_LENGTH = 32
 
 /** Turns SDK types into the app's own. Channel keys stop here: only their strength goes further. */
@@ -78,9 +79,11 @@ private fun ChannelSettings.security(): ChannelSecurity = when {
 
 private val wellKnownKey = ChannelSettings.Builder().also { it.psk = DefaultPsk.toByteString() }.build().effectivePsk()
 
-private fun NodeInfo.toMeshNode() = MeshNode(
+internal fun NodeInfo.toMeshNode() = MeshNode(
     id = NodeId(num).toString(),
     name = user?.long_name?.takeIf { it.isNotBlank() } ?: NodeId(num).toString(),
     lastHeardEpochSeconds = last_heard.takeIf { it != 0 }?.toUInt()?.toLong(),
     hopsAway = hops_away,
+    shortName = user?.short_name?.takeIf { it.isNotBlank() },
+    canReceiveDirect = user?.public_key?.size == PUBLIC_KEY_BYTES && user?.is_unmessagable != true,
 )

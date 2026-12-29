@@ -39,7 +39,9 @@ table below says.
 | `:core:testing` | `appPaparazzi()`, `snap(dark)`: deterministic screenshot helpers (tests only) | done |
 | `:core:radio` | Meshtastic SDK adapter behind `RadioRepository`; the only module that sees the SDK | read only |
 | `:core:database` | Message history (Room) behind `MessageStore` | |
-| `:feature:chat` | Messages of one channel | |
+| `:feature:conversations` | First screen: all conversations, unread | |
+| `:feature:people` | Everybody the radio has heard | |
+| `:feature:chat` | Messages of one channel or person | |
 | `:feature:radio` | Find a radio, connect, show channels and nodes | read only |
 | `:app` | Thin shell: `MainActivity`, `AppNavHost`, Hilt composition root (`AppModule`) | done |
 

@@ -15,3 +15,5 @@ Why: [ADR 0006](../../docs/decisions/0006-meshtastic-sdk.md).
 - A secondary channel without a key uses the primary channel's key.
 - No foreground service yet: Android may drop the link when the app is in the background.
 - The SDK is pre-1.0: pin the version, read its changelog before an upgrade, run `UsbRadioCheck` after it.
+- `nodeMap().first()` is always empty (SDK 0.11): use `nodeSnapshot()` for a single look.
+- A direct message goes out only encrypted for that person; without a known key it is not sent.
