@@ -1,6 +1,6 @@
 """Draws the pictures of a set on a phone, through the local interface of the Local Dream app.
 
-Usage: adb forward tcp:18081 tcp:8081, then phone.py <set> [name...]
+Usage: adb forward tcp:18081 tcp:8081, then phone.py <set> npu|gpu [name...]
 Only the blurred preview and the caption go to the phone, exactly what a radio packet would bring.
 """
 
@@ -12,6 +12,7 @@ import time
 import urllib.request
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 
 from generate import OUT, ROOT, STYLE, canvas
@@ -46,6 +47,17 @@ def draw(blurred: Image.Image, prompt: str, seed: int, steps: int, opencl: bool,
     raise RuntimeError("the phone closed the connection")
 
 
+def draw_square(blurred: Image.Image, *args, side: int = 512, **options) -> tuple[Image.Image, dict]:
+    """For NPU models, which only draw squares: the preview's edges are stretched out and cut off again."""
+    scale = side / max(blurred.size)
+    width, height = (round(length * scale) for length in blurred.size)
+    left, top = (side - width) // 2, (side - height) // 2
+    pixels = np.pad(np.asarray(blurred.resize((width, height))),
+                    ((top, side - height - top), (left, side - width - left), (0, 0)), mode="edge")
+    picture, info = draw(Image.fromarray(pixels), *args, **options)
+    return picture.crop((left, top, left + width, top + height)), info
+
+
 def received(name: str) -> tuple[Image.Image, str, int]:
     """What the receiver knows: the preview, the caption and the seed."""
     folder, set_name = ROOT / "data", sys.argv[1]
@@ -58,9 +70,12 @@ def received(name: str) -> tuple[Image.Image, str, int]:
 
 
 if __name__ == "__main__":
-    names = sys.argv[2:] or [i["name"] for i in json.loads((ROOT / "data" / sys.argv[1] / "chosen.json").read_text())]
-    for name in names:
+    kind, names = sys.argv[2], sys.argv[3:]
+    for name in names or [i["name"] for i in json.loads((ROOT / "data" / sys.argv[1] / "chosen.json").read_text())]:
         blurred, prompt, seed = received(name)
-        picture, info = draw(blurred, prompt, seed, steps=10, opencl=True)
-        thumb.restore_colours(picture, blurred).save(OUT / sys.argv[1] / f"{name}-phone.jpg", quality=90)
-        print(name, blurred.size, info["seconds"], "s", flush=True)
+        if kind == "npu":
+            picture, info = draw_square(blurred, prompt, seed, steps=20, opencl=False)
+        else:
+            picture, info = draw(blurred, prompt, seed, steps=10, opencl=True)
+        thumb.restore_colours(picture, blurred.resize(picture.size)).save(OUT / sys.argv[1] / f"{name}-{kind}.jpg", quality=90)
+        print(name, picture.size, info["seconds"], "s, steps at", info["steps_at"][:2], info["steps_at"][-2:], flush=True)
