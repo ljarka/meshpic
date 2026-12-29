@@ -40,10 +40,10 @@ Może iść równolegle z laboratorium, bo nie zależy od bramki 1. Zaczyna od T
 
 - [ ] **T-210. Połączenie Bluetooth.** Wyszukanie radia, parowanie PIN-em z ekranu, stan połączenia, ponowne łączenie.
   Przez `meshtastic-sdk` (GPL-3.0 zaakceptowane 2026-12-29). Kod gotowy, bez usługi w tle: połączenie działa, gdy
-  aplikacja jest otwarta. Brakuje próby na telefonie.
-- [ ] **T-211. Lista kanałów i węzłów, tylko odczyt.** Kod gotowy; ThinkNode odczytany przez USB (6 kanałów,
-  79 węzłów). Brakuje sprawdzenia przez Bluetooth na telefonie. *Gotowe:* 6 kanałów z radia właściciela, zgodnie z oficjalną
-  aplikacją.
+  aplikacja jest otwarta. Na telefonie działa wyszukanie i połączenie (2026-12-29). Do sprawdzenia: parowanie od zera
+  i ponowne łączenie po utracie zasięgu.
+- [x] **T-211. Lista kanałów i węzłów, tylko odczyt.** 6 kanałów i 79 węzłów z radia właściciela, przez USB
+  i przez Bluetooth na telefonie (2026-12-29). Do poprawy: numer kanału na liście, bo nazwy się powtarzają.
 - [ ] **T-212. Wiadomości.** Odbiór i wysyłanie tekstu na wybranym kanale, historia na telefonie, stan dostarczenia.
 - [ ] **T-213. Tworzenie kanału.** Nazwa, losowy klucz, pierwsze wolne miejsce, kopia przed zmianą, QR, dołączanie.
   *Gotowe:* nowy kanał widać też w oficjalnej aplikacji, a pozostałe są bez zmian. Pierwszy zapis za zgodą właściciela.
