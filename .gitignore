@@ -1,0 +1,25 @@
+*.iml
+.gradle
+/local.properties
+.idea/
+.kotlin/
+.DS_Store
+build/
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+# Secrets never live in the repository
+*.jks
+*.keystore
+*.p12
+*.key
+*.pem
+.env
+.env.*
+
+# Owner photos and results made from them never enter the repository
+/photos/
+/out/
+.venv/
+__pycache__/
