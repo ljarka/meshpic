@@ -47,7 +47,10 @@ Wnioski ze strojenia (mała próba, ocena programem CLIP, więc tylko wskazówka
   - Program ocenia połączenie podobnie jak plamkę (8 z 12 wobec 7 z 12, na świeżym zestawie 4 z 10 wobec 4 z 10). Na oko
     układ bywa wierniejszy, ale sceny pełne szczegółów (kuchnia, pizza) zyskują mało.
   - Koszt: dwa dodatkowe modele, u nadawcy ok. 30 MB, u odbiorcy ok. 720 MB. Szybkość na telefonie niezmierzona.
-  - Czeka na ocenę ludzi: `lab/page.py blind drawing`. Potem decyzja D3 i format pakietu.
+  - Osoba 1, 2026-12-29: gotowy obraz z rysunku lepszy w **7 z 10**, podgląd z kreskami lepszy w **0 z 10**. Kresek więc
+    nie pokazujemy. 7 z 10 u jednej osoby to wskazówka, nie dowód (przypadkiem zdarza się w ok. 17% prób).
+  - Niesprawdzone: podgląd z samych 32 B koloru. W teście plamka miała ok. 130 B, więc w pakiecie z rysunkiem byłaby gorsza.
+  - Propozycja: zaczynamy od plamki, a w formacie zostawiamy miejsce na kreski. Wracamy do nich po pomiarze na telefonie.
 
 **Bramka 1.** Idziemy dalej, jeśli w ślepym teście co najmniej dwóch osób wariant C ma **≥ 80%** trafień
 (zgadywanie daje 25%) i oceniający wolą C od A w **≥ 70%** par. Gdy C przegrywa, a D wygrywa, wracamy do decyzji D2.
