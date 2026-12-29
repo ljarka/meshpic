@@ -1,0 +1,25 @@
+[project]
+name = "meshpic-lab"
+version = "0.1.0"
+description = "Can a person recognise a photo rebuilt from 165 bytes?"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "accelerate",
+    "diffusers>=0.44,<0.45",
+    "huggingface-hub",
+    "numpy",
+    "pillow",
+    "safetensors",
+    "torch",
+    "transformers",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

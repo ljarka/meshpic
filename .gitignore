@@ -23,3 +23,7 @@ local.properties
 /out/
 .venv/
 __pycache__/
+
+# Lab: downloaded models and data sets
+/lab/models/
+/lab/data/

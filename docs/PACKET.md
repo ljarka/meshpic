@@ -11,17 +11,17 @@ W Meshtastic wysyłamy go na porcie `PRIVATE_APP` (256), w MeshCore byłby to ty
 | 7–9 | czas | minuty od 2026-01-01 UTC, wystarczy na ok. 31 lat |
 | 10 | proporcje (4 b) + styl (4 b) | z ustalonej listy |
 | 11 | długość opisu w bajtach | |
-| 12… | opis | zwykle do 45 B |
-| reszta | miniatura | zwykle ok. 108 B; dostaje wszystko, czego nie zużył opis |
+| 12… | opis | zwykle 15–25 B, najwyżej 50 B |
+| reszta | miniatura | zwykle ok. 130 B; dostaje wszystko, czego nie zużył opis |
 
 Nie dodajemy własnej sumy kontrolnej, bo pakiety LoRa mają już CRC. MeshCore nie podaje nadawcy ani czasu, dlatego
 są w nagłówku, choć Meshtastic nadawcę podaje sam.
 
 ## Opis
 
-- Słownik 4096 słów i zwrotów = 12 bitów na pozycję. 45 bajtów to do 30 słów.
+- Koder arytmetyczny: im bardziej słowo pasuje do poprzedniego, tym mniej kosztuje. Średnio 0,9 B, więc 28 słów to ok. 25 B.
 - Słowo spoza słownika: kod ucieczki i litery. Droższe, ale nic nie ginie.
-- Pierwszy bajt to wersja słownika. Raz wydany słownik się nie zmienia; nowy dostaje nowy numer.
+- Raz wydany słownik się nie zmienia. Nowy słownik oznacza nową wersję pakietu.
 
 ## Miniatura
 

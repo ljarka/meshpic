@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meshpic: czy poznasz zdjęcie?</title>
+<style>
+  :root { color-scheme: light dark; --page: light-dark(#f5fbf7, #0f1512); --text: light-dark(#17211c, #dee4df);
+    --soft: light-dark(#51605a, #a3b1aa); --accent: light-dark(#00695a, #83d5c2); --on: light-dark(#fff, #00382f); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--text); font: 17px/1.5 system-ui, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 26px; line-height: 1.25; margin: 0 0 8px; text-wrap: balance; }
+  p { margin: 0 0 16px; max-width: 62ch; }
+  .soft { color: var(--soft); font-variant-numeric: tabular-nums; }
+  .shown { display: block; max-width: 100%; height: min(38vh, 380px); object-fit: contain; margin: 0 auto 20px; border-radius: 12px; }
+  .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 44%), 1fr)); gap: 12px; }
+  .options button { padding: 0; border: 3px solid transparent; border-radius: 14px; background: none; cursor: pointer; }
+  .options img { display: block; width: 100%; height: 200px; object-fit: contain; border-radius: 10px; }
+  .options button:hover { border-color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  h1:focus { outline: none; }
+  .main { font: inherit; font-weight: 600; padding: 12px 24px; border: 0; border-radius: 24px; background: var(--accent); color: var(--on); cursor: pointer; }
+  output { display: block; font-size: 20px; margin: 0 0 16px; }
+</style>
+<main id="main"></main>
+<script>
+const data = /*DATA*/null;
+const main = document.getElementById('main');
+const answers = { find: [], prefer: [] };
+const add = (tag, props = {}, parent = main) => parent.appendChild(Object.assign(document.createElement(tag), props));
+
+function intro(title, text, next) {
+  main.replaceChildren();
+  add('h1', { textContent: title, tabIndex: -1 }).focus();
+  add('p', { textContent: text });
+  add('button', { className: 'main', textContent: 'Zaczynamy', onclick: next });
+}
+
+function ask(part, title, alt, i, done) {
+  const item = data[part][i];
+  if (!item) return done();
+  main.replaceChildren();
+  add('p', { className: 'soft', textContent: `${i + 1} z ${data[part].length}` });
+  add('h1', { textContent: title, tabIndex: -1 }).focus();
+  add('img', { className: 'shown', src: item.shown, alt });
+  const options = add('div', { className: 'options' });
+  item.options.forEach((src, k) => {
+    const button = add('button', { onclick: () => {
+      answers[part].push({ name: item.name, right: k === item.right });
+      ask(part, title, alt, i + 1, done);
+    } }, options);
+    add('img', { src, alt: `Odpowiedź ${k + 1}` }, button);
+  });
+  scrollTo(0, 0);
+}
+
+function finish() {
+  const count = part => answers[part].filter(a => a.right).length, n = data.find.length;
+  const missed = answers.find.filter(a => !a.right).map(a => a.name).join(', ') || 'brak';
+  const text = `Rozpoznane: ${count('find')} z ${n}. Wersja narysowana lepsza od plamki: ${count('prefer')} z ${n}. Pomyłki: ${missed}.`;
+  main.replaceChildren();
+  add('h1', { textContent: 'Gotowe, dziękuję', tabIndex: -1 }).focus();
+  add('output', { textContent: text });
+  add('p', { className: 'soft', textContent: 'Wynik nigdzie się nie wysyła. Skopiuj go i wklej w rozmowie z Claude.' });
+  const button = add('button', { className: 'main', textContent: 'Kopiuj wynik', onclick: async () => {
+    try { await navigator.clipboard.writeText(text); button.textContent = 'Skopiowane'; }
+    catch { getSelection().selectAllChildren(main.querySelector('output')); button.textContent = 'Zaznaczone, naciśnij Cmd+C'; }
+  } });
+}
+
+intro('Czy poznasz zdjęcie?',
+  `Zobaczysz ${data.find.length} obrazów narysowanych przez AI z jednego pakietu radiowego. Pod każdym są cztery zdjęcia: wskaż to, z którego powstał obraz. Nie zastanawiaj się długo.`,
+  () => ask('find', 'Z którego zdjęcia powstał ten obraz?', 'Obraz narysowany przez AI', 0, () =>
+    intro('Druga część', 'Teraz na górze jest prawdziwe zdjęcie, a pod nim dwie wersje, które mogłyby do Ciebie dotrzeć. Wskaż tę, którą wolisz dostać.',
+      () => ask('prefer', 'Którą wersję wolisz dostać?', 'Prawdziwe zdjęcie', 0, finish))));
+</script>
+</html>

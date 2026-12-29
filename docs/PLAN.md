@@ -15,21 +15,23 @@ Kolejność zaczyna od ryzyka. Po każdym etapie jest **bramka**: decyduje wła�
 
 ## Etap 1: laboratorium na Macu (0 zł)
 
-- [ ] **T-101. Szkielet `lab/` i zdjęcia.** uv, testy, 20 zdjęć w `photos/`: krajobraz, zwierzę, przedmiot, budynek,
-  jedzenie, wnętrze; po kilka podobnych do siebie. Bez rozpoznawalnych osób. *Właściciel:* wybiera zdjęcia.
-- [ ] **T-102. Miniatura.** Koder i dekoder, budżety 60, 80 i 108 B. Porównaj zwykłe DCT z małym
-  koderem neuronowym, jeśli jest gotowy i mieści się w limicie. *Gotowe:* podgląd 20 zdjęć, test limitu bajtów.
-- [ ] **T-103. Opis.** Słownik z typowych opisów zdjęć, nie z naszych 20. *Gotowe:* średnio do 1,7 B na słowo,
-  odczyt bez strat, także dla słów spoza słownika.
-- [ ] **T-104. Pakiet i wektory wzorcowe.** Według packet.md. *Gotowe:* nigdy ponad 165 B, 100 tys. losowych
-  wejść nie wywraca dekodera, `vectors/` zapisane.
-- [ ] **T-105. Opisy z modelu.** Ollama `gemma4:e4b-mlx` jako przybliżenie modelu na telefonie, większy model dla
-  porównania. Do 28 słów, bez zgadywania tożsamości.
-- [ ] **T-106. Generowanie.** Z Maca przez `adb forward tcp:8081 tcp:8081` do Local Dream, żeby oceniać **prawdziwy**
-  model z telefonu. FLUX.2 Klein z ComfyUI tylko poglądowo. `denoise_strength`: 0,6 / 0,75 / 0,85.
-- [ ] **T-107. Raport.** Lokalna strona HTML: oryginał i warianty obok siebie, z liczbą bajtów:
-  A sama plamka, B sam opis, C opis + plamka, D jak C w 3 pakietach, E jak C z promptem rozwiniętym przez LLM. Do tego ślepy test: „który z 4 podobnych
-  oryginałów to ten?”, odpowiedzi zapisywane do pliku.
+- [x] **T-101. Szkielet `lab/` i zdjęcia.** Zamiast zdjęć właściciela na razie COCO val2017 bez ludzi: 12 zdjęć do
+  strojenia i 10 do oceny, każde z trzema podobnymi.
+- [x] **T-102. Miniatura.** DCT, koder arytmetyczny, ustawienia dobierane do zdjęcia. Koder neuronowy niesprawdzony.
+- [x] **T-103. Opis.** Statystyka par słów z podpisów COCO: **0,9 B na słowo** na nieznanych podpisach.
+- [ ] **T-104. Pakiet.** Koder i dekoder gotowe, nigdy ponad 165 B, losowe bajty nie wywracają dekodera. Zostały
+  `vectors/` i zamrożenie formatu po bramce 1.
+- [x] **T-105. Opisy z modelu.** `gemma4:e4b-mlx`, ok. 0,5 s na zdjęcie na Macu. Zdarzają się błędy (biało-bury kot jako
+  „tabby”), więc nadawca musi móc poprawić opis.
+- [ ] **T-106. Generowanie.** Na Macu LCM Dreamshaper v7 (SD 1.5, MIT), 8 kroków, ok. 1–2 s. Na telefonie jeszcze nie.
+- [ ] **T-107. Raport.** Ślepy test gotowy (`lab/page.py`). Czeka na odpowiedzi ludzi.
+
+Wnioski ze strojenia (mała próba, ocena programem CLIP, więc tylko wskazówka):
+- Dłuższy opis (35–45 słów) nie pomógł. Zostaje krótki, do 28 słów, a wolne bajty bierze miniatura.
+- Przeniesienie rozmytych kolorów z miniatury na gotowy obraz nic nie kosztuje i wygląda wierniej.
+- `strength` 0,6 trzyma układ, ale zostawia rozmycie; 0,75 to rozsądny środek.
+- Większa miniatura z trzech pakietów nie dała wyraźnej poprawy, więc D2 zostaje.
+- Na świeżym zestawie program rozpoznał 4 z 10 obrazów. Rozstrzyga człowiek.
 
 **Bramka 1.** Idziemy dalej, jeśli w ślepym teście co najmniej dwóch osób wariant C ma **≥ 80%** trafień
 (zgadywanie daje 25%) i oceniający wolą C od A w **≥ 70%** par. Gdy C przegrywa, a D wygrywa, wracamy do decyzji D2.
