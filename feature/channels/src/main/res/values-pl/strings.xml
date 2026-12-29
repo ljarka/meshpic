@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channels_back">Wstecz</string>
+    <string name="channels_add_title">Nowy kanał</string>
+    <string name="channels_create_title">Załóż prywatny kanał</string>
+    <string name="channels_create_body">Dla rodziny, znajomych albo na wyprawę. Czytać mogą tylko zaproszeni.</string>
+    <string name="channels_name">Nazwa</string>
+    <string name="channels_name_hint">Krótka, do 11 liter</string>
+    <string name="channels_name_too_long">Za długa. Polskie litery liczą się podwójnie.</string>
+    <string name="channels_create">Utwórz</string>
+    <string name="channels_join_title">Masz zaproszenie?</string>
+    <string name="channels_invite_link">Link z zaproszenia</string>
+    <string name="channels_invite_hint">Wklej link, który dostajesz w wiadomości</string>
+    <string name="channels_invite_wrong">To nie jest zaproszenie do prywatnego kanału</string>
+    <string name="channels_invited_to">Kanał: %1$s</string>
+    <string name="channels_join">Dołącz</string>
+    <string name="channels_no_room">W Twoim radiu nie ma już miejsca. Mieści osiem kanałów.</string>
+    <string name="channels_not_connected">Najpierw połącz radio.</string>
+    <string name="channels_failed">Radio nie przyjęło kanału. Podejdź bliżej i spróbuj ponownie.</string>
+    <string name="channels_invite_title">Zaproś do: %1$s</string>
+    <string name="channels_invite_body">Pokaż ten kod drugiej osobie albo wyślij jej link.</string>
+    <string name="channels_qr_description">Kod QR z zaproszeniem do kanału %1$s</string>
+    <string name="channels_share">Wyślij link</string>
+    <string name="channels_invite_warning">Kto ma ten kod albo link, może czytać kanał. Działa w Meshpic i w aplikacji Meshtastic.</string>
+    <string name="channels_invite_offline">Połącz radio, żeby kogoś zaprosić</string>
+</resources>

@@ -8,6 +8,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,10 +16,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material3.Badge
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -53,7 +57,11 @@ import java.time.LocalDate
 private const val MAX_BADGE = 99
 
 @Composable
-fun ConversationsScreen(onOpen: (String, String) -> Unit, viewModel: ConversationsViewModel = hiltViewModel()) {
+fun ConversationsScreen(
+    onOpen: (String, String) -> Unit,
+    onAdd: () -> Unit,
+    viewModel: ConversationsViewModel = hiltViewModel(),
+) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var askForNotifications by rememberSaveable {
@@ -71,6 +79,7 @@ fun ConversationsScreen(onOpen: (String, String) -> Unit, viewModel: Conversatio
         state = state,
         askForNotifications = askForNotifications && state.link == RadioLink.CONNECTED,
         onOpen = onOpen,
+        onAdd = onAdd,
         onConnect = viewModel::onConnect,
         onNotifications = { yes ->
             if (yes && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -88,6 +97,7 @@ fun ConversationsContent(
     state: ConversationsUiState,
     askForNotifications: Boolean,
     onOpen: (conversationId: String, name: String) -> Unit,
+    onAdd: () -> Unit,
     onConnect: () -> Unit,
     onNotifications: (allow: Boolean) -> Unit,
     modifier: Modifier = Modifier,
@@ -95,13 +105,21 @@ fun ConversationsContent(
     Scaffold(
         modifier = modifier,
         topBar = { TopAppBar(title = { Text(stringResource(R.string.conversations_title)) }) },
+        floatingActionButton = {
+            ExtendedFloatingActionButton(
+                text = { Text(stringResource(R.string.conversations_add)) },
+                // Screen readers get the description from the icon: this button hides its text from them.
+                icon = { Icon(Icons.Filled.Add, stringResource(R.string.conversations_add)) },
+                onClick = onAdd,
+            )
+        },
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             ConnectionStrip(state.link, onConnect)
             if (state.isLoading) {
                 LoadingState()
             } else {
-                LazyColumn(Modifier.fillMaxSize()) {
+                LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = Dimens.FabSpace)) {
                     if (askForNotifications) item { NotificationCard(onNotifications) }
                     item { SectionTitle(R.string.conversations_private, R.string.conversations_private_hint) }
                     if (state.private.isEmpty()) item { Hint(R.string.conversations_private_empty) }

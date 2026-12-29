@@ -25,7 +25,9 @@ class UsbRadioCheck {
         assumeTrue(port != null)
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
         val repository =
-            MeshtasticRadioRepository(scope, InMemoryMessageStore(), InMemoryRadioMemory()) { JvmSerialPorts.open(it) }
+            MeshtasticRadioRepository(scope, InMemoryMessageStore(), InMemoryRadioMemory(), {
+                error("read only")
+            }) { JvmSerialPorts.open(it) }
         runBlocking {
             repository.connect(port!!)
             withTimeout(45_000) { repository.state.first { it is RadioState.Connected || it is RadioState.Failed } }

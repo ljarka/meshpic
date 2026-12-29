@@ -26,6 +26,19 @@
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
+            <!-- Channel invitations. The person still has to press "Join". -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="meshtastic.org"
+                    android:pathPrefix="/e/"
+                    android:scheme="https" />
+            </intent-filter>
         </activity>
 
         <service

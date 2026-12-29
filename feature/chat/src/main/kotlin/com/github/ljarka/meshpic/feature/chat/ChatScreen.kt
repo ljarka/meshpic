@@ -24,6 +24,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -51,7 +52,7 @@ private const val BUBBLE_WIDTH = 0.85f
 private const val MAX_INPUT_LINES = 4
 
 @Composable
-fun ChatScreen(route: ChatRoute, onBack: () -> Unit) {
+fun ChatScreen(route: ChatRoute, onBack: () -> Unit, onInvite: (String, String) -> Unit) {
     val viewModel = hiltViewModel<ChatViewModel, ChatViewModel.Factory> { it.create(route) }
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     // Only while the screen is really visible: a message arriving behind a locked screen stays unread.
@@ -59,12 +60,18 @@ fun ChatScreen(route: ChatRoute, onBack: () -> Unit) {
         viewModel.onSeen()
         onPauseOrDispose { }
     }
-    ChatContent(state, onBack, viewModel::onSend)
+    ChatContent(state, onBack, viewModel::onSend, onInvite = { onInvite(route.conversationId, route.name) })
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ChatContent(state: ChatUiState, onBack: () -> Unit, onSend: (String) -> Unit, modifier: Modifier = Modifier) {
+fun ChatContent(
+    state: ChatUiState,
+    onBack: () -> Unit,
+    onSend: (String) -> Unit,
+    onInvite: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Scaffold(
         modifier = modifier,
         topBar = {
@@ -73,6 +80,11 @@ fun ChatContent(state: ChatUiState, onBack: () -> Unit, onSend: (String) -> Unit
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.chat_back))
+                    }
+                },
+                actions = {
+                    if (state.access == ChatAccess.MEMBERS) {
+                        TextButton(onClick = onInvite) { Text(stringResource(R.string.chat_invite)) }
                     }
                 },
             )

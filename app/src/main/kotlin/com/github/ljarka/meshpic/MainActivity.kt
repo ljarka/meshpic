@@ -16,6 +16,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.github.ljarka.meshpic.core.model.RadioRepository
 import com.github.ljarka.meshpic.core.model.RadioState
 import com.github.ljarka.meshpic.core.ui.theme.AppTheme
+import com.github.ljarka.meshpic.feature.channels.AddChannelRoute
 import com.github.ljarka.meshpic.feature.chat.ChatRoute
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -29,13 +30,13 @@ class MainActivity : ComponentActivity() {
     @Inject
     lateinit var visibility: AppVisibility
 
-    private var openChat by mutableStateOf<ChatRoute?>(null)
+    private var openRoute by mutableStateOf<Any?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         if (savedInstanceState == null) {
-            openChat = intent.chat()
+            openRoute = intent.route()
             if (radio.state.value == RadioState.Disconnected && !radio.isPaused) radio.reconnect()
         }
         // Started while the app is visible: Android allows a foreground service only then.
@@ -47,14 +48,14 @@ class MainActivity : ComponentActivity() {
         setContent {
             val hasKnownRadio by radio.hasKnownRadio.collectAsStateWithLifecycle()
             AppTheme {
-                AppNavHost(hasKnownRadio, openChat, onChatOpened = { openChat = null })
+                AppNavHost(hasKnownRadio, openRoute, onRouteOpened = { openRoute = null })
             }
         }
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        intent.chat()?.let { openChat = it }
+        intent.route()?.let { openRoute = it }
     }
 
     override fun onStart() {
@@ -77,7 +78,8 @@ class MainActivity : ComponentActivity() {
                 .putExtra(EXTRA_CONVERSATION, conversationId)
                 .putExtra(EXTRA_NAME, name)
 
-        private fun Intent.chat(): ChatRoute? {
+        private fun Intent.route(): Any? {
+            if (action == Intent.ACTION_VIEW) return dataString?.let { AddChannelRoute(invite = it) }
             val id = getStringExtra(EXTRA_CONVERSATION) ?: return null
             return ChatRoute(id, getStringExtra(EXTRA_NAME).orEmpty())
         }

@@ -8,6 +8,6 @@ import kotlinx.serialization.Serializable
 @Serializable
 object ConversationsRoute
 
-fun NavGraphBuilder.conversationsScreen(onOpen: (conversationId: String, name: String) -> Unit) {
-    composable<ConversationsRoute> { ConversationsScreen(onOpen) }
+fun NavGraphBuilder.conversationsScreen(onOpen: (conversationId: String, name: String) -> Unit, onAdd: () -> Unit) {
+    composable<ConversationsRoute> { ConversationsScreen(onOpen, onAdd) }
 }

@@ -20,6 +20,8 @@ ktlint = "1.8.0"
 ktlintGradle = "14.2.0"
 # Meshtastic SDK (GPL-3.0, pre-1.0: pin exactly, use only inside :core:radio)
 meshtastic = "0.11.1"
+# QR codes, drawn on the phone (Apache-2.0)
+zxing = "3.6.0"
 # Lets Hilt read the SDK, built with Kotlin 2.5. Remove once Hilt brings 2.5 itself.
 kotlinMetadata = "2.5.0"
 jserialcomm = "2.11.4"
@@ -57,6 +59,7 @@ meshtastic-ble = { group = "org.meshtastic", name = "sdk-transport-ble", version
 meshtastic-serial-jvm = { group = "org.meshtastic", name = "sdk-transport-serial-jvm", version.ref = "meshtastic" }
 kotlin-metadata-jvm = { group = "org.jetbrains.kotlin", name = "kotlin-metadata-jvm", version.ref = "kotlinMetadata" }
 meshtastic-testing-jvm = { group = "org.meshtastic", name = "sdk-testing-jvm", version.ref = "meshtastic" }
+zxing-core = { group = "com.google.zxing", name = "core", version.ref = "zxing" }
 jserialcomm = { group = "com.fazecast", name = "jSerialComm", version.ref = "jserialcomm" }
 # optional: network
 retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }

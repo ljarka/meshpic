@@ -33,7 +33,7 @@ class ChatScreenshotTest {
     )
 
     private fun shot(state: ChatUiState, dark: Boolean = false) = paparazzi.snap(dark = dark) {
-        ChatContent(state, {}, {})
+        ChatContent(state, {}, {}, {})
     }
 
     @Test

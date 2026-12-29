@@ -41,7 +41,7 @@ class ConversationsScreenshotTest {
     )
 
     private fun shot(state: ConversationsUiState, ask: Boolean = false, dark: Boolean = false) =
-        paparazzi.snap(dark = dark) { ConversationsContent(state, ask, { _, _ -> }, {}, {}) }
+        paparazzi.snap(dark = dark) { ConversationsContent(state, ask, { _, _ -> }, {}, {}, {}) }
 
     @Test
     fun list() = shot(state)

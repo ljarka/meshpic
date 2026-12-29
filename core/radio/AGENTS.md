@@ -7,10 +7,12 @@ Why: [ADR 0006](../../docs/decisions/0006-meshtastic-sdk.md).
 |---|---|
 | `MeshtasticRadioRepository.kt` | Scan, one connection at a time, SDK state -> `RadioState` |
 | `RadioMapping.kt` | SDK types -> app models. Channel keys stop here |
+| `ChannelWriter.kt`, `ChannelBackup.kt`, `Invite.kt` | Adding a channel safely; invitations |
 | `RadioModule.kt` | Hilt binding, Bluetooth transport |
 | `UsbRadioCheck.kt` (test) | The same repository against a real radio on USB, on request |
 
-- **Never changes settings.** The SDK's clock sync on connect is a write, so it is off.
+- **The only change to the radio is adding a channel** (`ChannelWriter`): read all slots, copy, write one empty
+  slot, read all again, put everything back if anything else changed. The SDK's clock sync on connect is a write, so it is off.
 - Never put a channel key in a model, log or exception message.
 - A secondary channel without a key uses the primary channel's key.
 - No foreground service yet: Android may drop the link when the app is in the background.

@@ -48,6 +48,7 @@ dependencies {
     implementation(project(":core:ui"))
     // Features: the app shell is the only module allowed to depend on them.
     // scripts/new-feature.sh adds new ones below this line.
+    implementation(project(":feature:channels"))
     implementation(project(":feature:people"))
     implementation(project(":feature:conversations"))
     implementation(project(":feature:chat"))

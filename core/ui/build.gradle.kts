@@ -18,5 +18,6 @@ dependencies {
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.material.icons.core)
+    implementation(libs.zxing.core)
     debugImplementation(libs.androidx.ui.tooling)
 }

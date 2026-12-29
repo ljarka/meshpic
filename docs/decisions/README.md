@@ -18,3 +18,4 @@ or a new ADR that supersedes it, never a silent edit.
 | [0005](0005-serial-ksp.md) | One KSP task at a time (parallel KSP2 lost Hilt code) |
 | [0006](0006-meshtastic-sdk.md) | Meshtastic SDK behind `:core:radio`, GPL-3.0 |
 | [0007](0007-friendly-client.md) | Messenger first; background service; private direct messages |
+| [0008](0008-adding-channels.md) | Adding a channel: copy, one empty slot, read back |

@@ -10,4 +10,7 @@ object Dimens {
     val SpaceL = 24.dp
     val SpaceXl = 32.dp
     val Avatar = 48.dp
+
+    /** Lets the last row scroll out from under a floating button. */
+    val FabSpace = 88.dp
 }

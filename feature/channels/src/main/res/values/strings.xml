@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channels_back">Back</string>
+    <string name="channels_add_title">New channel</string>
+    <string name="channels_create_title">Start a private channel</string>
+    <string name="channels_create_body">For family, friends or a trip. Only people you invite can read it.</string>
+    <string name="channels_name">Name</string>
+    <string name="channels_name_hint">Short, up to 11 letters</string>
+    <string name="channels_name_too_long">Too long. Polish letters count double.</string>
+    <string name="channels_create">Create</string>
+    <string name="channels_join_title">Got an invitation?</string>
+    <string name="channels_invite_link">Invitation link</string>
+    <string name="channels_invite_hint">Paste the link you were sent</string>
+    <string name="channels_invite_wrong">This isn\'t an invitation to a private channel</string>
+    <string name="channels_invited_to">Channel: %1$s</string>
+    <string name="channels_join">Join</string>
+    <string name="channels_no_room">Your radio has no room for another channel. It holds eight.</string>
+    <string name="channels_not_connected">Connect your radio first.</string>
+    <string name="channels_failed">The radio didn\'t take the channel. Move closer and try again.</string>
+    <string name="channels_invite_title">Invite to %1$s</string>
+    <string name="channels_invite_body">Let the other person scan this code, or send them the link.</string>
+    <string name="channels_qr_description">QR code with an invitation to %1$s</string>
+    <string name="channels_share">Send the link</string>
+    <string name="channels_invite_warning">Whoever has this code or link can read the channel. It works with Meshpic and the Meshtastic app.</string>
+    <string name="channels_invite_offline">Connect your radio to invite somebody</string>
+</resources>

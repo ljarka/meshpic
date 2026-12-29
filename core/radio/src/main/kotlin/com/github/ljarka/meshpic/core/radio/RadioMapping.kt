@@ -64,14 +64,14 @@ internal fun meshChannels(channels: List<Channel>, lora: Config.LoRaConfig?): Li
 }
 
 /** One-way: the key can't be read back. Kept on the phone only. */
-private fun channelId(name: String, keySource: ChannelSettings): String =
+internal fun channelId(name: String, keySource: ChannelSettings): String =
     Buffer().writeUtf8(name).writeByte(0).write(keySource.effectivePsk()).sha256().hex().take(CHANNEL_ID_LENGTH)
 
 /** An unnamed channel shows the radio preset, e.g. "MediumFast", like the official app. */
 private fun presetName(lora: Config.LoRaConfig?): String =
     if (lora == null) "" else LoRaFrequency.hashedChannelName("", lora.use_preset, lora.modem_preset)
 
-private fun ChannelSettings.security(): ChannelSecurity = when {
+internal fun ChannelSettings.security(): ChannelSecurity = when {
     effectivePsk().size == 0 -> ChannelSecurity.OPEN
     psk.size < PRIVATE_KEY_MIN_BYTES || effectivePsk() == wellKnownKey -> ChannelSecurity.PUBLIC_KEY
     else -> ChannelSecurity.PRIVATE

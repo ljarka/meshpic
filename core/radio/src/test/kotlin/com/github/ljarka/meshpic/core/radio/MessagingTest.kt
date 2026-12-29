@@ -55,7 +55,7 @@ class MessagingTest {
     private val store = InMemoryMessageStore()
     private val memory = InMemoryRadioMemory()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    private val repository = MeshtasticRadioRepository(scope, store, memory, { NOW }) { radio }
+    private val repository = MeshtasticRadioRepository(scope, store, memory, { }, { NOW }) { radio }
 
     @After
     fun tearDown() = scope.cancel()

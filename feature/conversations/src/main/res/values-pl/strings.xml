@@ -13,4 +13,5 @@
     <string name="conversations_notify">Chcesz wiedzieć, gdy ktoś do Ciebie napisze, także przy zamkniętej aplikacji?</string>
     <string name="conversations_notify_yes">Powiadamiaj</string>
     <string name="conversations_notify_no">Nie teraz</string>
+    <string name="conversations_add">Nowy kanał</string>
 </resources>

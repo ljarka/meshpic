@@ -24,6 +24,9 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.github.ljarka.meshpic.feature.channels.AddChannelRoute
+import com.github.ljarka.meshpic.feature.channels.InviteRoute
+import com.github.ljarka.meshpic.feature.channels.channelsScreens
 import com.github.ljarka.meshpic.feature.chat.ChatRoute
 import com.github.ljarka.meshpic.feature.chat.chatScreen
 import com.github.ljarka.meshpic.feature.conversations.ConversationsRoute
@@ -42,10 +45,11 @@ private enum class Tab(val route: Any, val icon: ImageVector, @param:StringRes v
 
 /**
  * Root navigation: the only place that knows every feature. Until the first radio is connected there is
- * only the welcome screen. [openChat] is a conversation to show at once, from a notification.
+ * only the welcome screen. [openRoute] is a screen to show at once: a conversation from a notification, or
+ * an invitation somebody opened.
  */
 @Composable
-fun AppNavHost(hasKnownRadio: Boolean, openChat: ChatRoute?, onChatOpened: () -> Unit) {
+fun AppNavHost(hasKnownRadio: Boolean, openRoute: Any?, onRouteOpened: () -> Unit) {
     if (!hasKnownRadio) {
         RadioScreen()
         return
@@ -54,13 +58,13 @@ fun AppNavHost(hasKnownRadio: Boolean, openChat: ChatRoute?, onChatOpened: () ->
     val destination = navController.currentBackStackEntryAsState().value?.destination
     val currentTab = Tab.entries.firstOrNull { tab -> destination?.hasRoute(tab.route::class) == true }
 
-    LaunchedEffect(openChat) {
-        if (openChat != null) {
-            navController.navigate(openChat) {
+    LaunchedEffect(openRoute) {
+        if (openRoute != null) {
+            navController.navigate(openRoute) {
                 popUpTo(ConversationsRoute)
                 launchSingleTop = false
             }
-            onChatOpened()
+            onRouteOpened()
         }
     }
 
@@ -68,10 +72,24 @@ fun AppNavHost(hasKnownRadio: Boolean, openChat: ChatRoute?, onChatOpened: () ->
         val hostInsets = if (currentTab == null) Modifier else Modifier.consumeWindowInsets(WindowInsets.navigationBars)
         NavHost(navController, startDestination = ConversationsRoute, modifier = Modifier.weight(1f).then(hostInsets)) {
             val openConversation = { id: String, name: String -> navController.navigate(ChatRoute(id, name)) }
-            conversationsScreen(openConversation)
+            conversationsScreen(openConversation, onAdd = { navController.navigate(AddChannelRoute()) })
             peopleScreen(openConversation)
             radioScreen()
-            chatScreen(onBack = navController::popBackStack)
+            chatScreen(
+                onBack = navController::popBackStack,
+                onInvite = { id, name -> navController.navigate(InviteRoute(id, name)) },
+            )
+            channelsScreens(
+                onBack = navController::popBackStack,
+                // Back from the invitation leads to the new conversation, not to the form.
+                onAdded = { id, name ->
+                    navController.navigate(ChatRoute(id, name)) { popUpTo<AddChannelRoute> { inclusive = true } }
+                    navController.navigate(InviteRoute(id, name))
+                },
+                onJoined = { id, name ->
+                    navController.navigate(ChatRoute(id, name)) { popUpTo<AddChannelRoute> { inclusive = true } }
+                },
+            )
         }
         if (currentTab != null) {
             NavigationBar {

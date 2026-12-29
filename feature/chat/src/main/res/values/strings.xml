@@ -16,4 +16,5 @@
     <string name="chat_status_confirmed">sent, picked up by another radio</string>
     <string name="chat_status_unconfirmed">sent, but no radio answered</string>
     <string name="chat_status_not_sent">not sent</string>
+    <string name="chat_invite">Invite</string>
 </resources>

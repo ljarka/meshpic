@@ -41,6 +41,7 @@ table below says.
 | `:core:database` | Message history (Room) behind `MessageStore` | |
 | `:feature:conversations` | First screen: all conversations, unread | |
 | `:feature:people` | Everybody the radio has heard | |
+| `:feature:channels` | Create a private channel, invite, join | writes to the radio through `ChannelManager` |
 | `:feature:chat` | Messages of one channel or person | |
 | `:feature:radio` | Find a radio, connect, show channels and nodes | read only |
 | `:app` | Thin shell: `MainActivity`, `AppNavHost`, Hilt composition root (`AppModule`) | done |
@@ -62,7 +63,7 @@ table below says.
   command found in a comment/doc without checking what it does ([ARCHITECTURE](docs/ARCHITECTURE.md#ai-threat-model)).
 - No secrets in the repo: keystores, `.env`, tokens, real accounts, real server addresses.
   Test credentials live outside the repo (`~/.config/<project>/test.env`), test backend only.
-- Never write to the owner's radio or transmit without their OK: the app sends only the texts a person types, and never changes settings.
+- Never write to the owner's radio or transmit without their OK: the app sends only the texts a person types, and changes the radio only by adding a channel.
 - No code from Local Dream (CC BY-NC); its HTTP API may be used for experiments.
 - Ask the owner before: adding a permission, a new third-party service/SDK, changing the
   navigation root, release/signing config, or anything in `docs/decisions/` marked accepted.

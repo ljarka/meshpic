@@ -44,3 +44,7 @@ internal val BrandOnSurfaceVariantDark = Color(0xFFBEC9C5)
 internal val BrandSurfaceContainerLowDark = Color(0xFF171D1B)
 internal val BrandSurfaceContainerDark = Color(0xFF1B211F)
 internal val BrandSurfaceContainerHighDark = Color(0xFF252B2A)
+
+// Scanners need dark on light, also in the dark theme.
+internal val QrDark = Color(0xFF000000)
+internal val QrLight = Color(0xFFFFFFFF)

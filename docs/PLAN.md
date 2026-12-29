@@ -46,10 +46,13 @@ Może iść równolegle z laboratorium, bo nie zależy od bramki 1. Zaczyna od T
   i przez Bluetooth na telefonie (2026-12-29). Lista pokazuje numer kanału, bo nazwy się powtarzają.
 - [ ] **T-212. Wiadomości.** Kanały i wiadomości bezpośrednie, historia na telefonie, praca w tle, powiadomienia
   (2026-12-29, [ADR 0007](decisions/0007-friendly-client.md)). Na telefonie sprawdzone: wysłanie na prywatnym kanale,
-  praca w tle, samodzielne ponowne łączenie. Do sprawdzenia: odbiór z prawdziwej sieci, powiadomienie, wiadomość
-  bezpośrednia.
-- [ ] **T-213. Tworzenie kanału.** Nazwa, losowy klucz, pierwsze wolne miejsce, kopia przed zmianą, QR, dołączanie.
-  *Gotowe:* nowy kanał widać też w oficjalnej aplikacji, a pozostałe są bez zmian. Pierwszy zapis za zgodą właściciela.
+  praca w tle, samodzielne ponowne łączenie. Odbiór z prawdziwej sieci też działa.
+  Do sprawdzenia: powiadomienie i wiadomość bezpośrednia.
+- [x] **T-213. Tworzenie kanału.** Nazwa, losowy klucz, pierwsze wolne miejsce, kopia przed zmianą, QR i link
+  ([ADR 0008](decisions/0008-adding-channels.md)). Sprawdzone na ThinkNode 2026-12-29: osobne narzędzie przez USB
+  widzi nowy kanał, a pozostałe siedem miejsc jest bez zmian.
+- [ ] **T-214. Dołączanie do kanału.** Z linku działa w testach. Brakuje skanowania kodu w aplikacji (uprawnienie do
+  aparatu) i próby z drugim radiem. Potem usuwanie kanału i przywracanie z kopii.
 
 **Bramka 1R.** Właściciel przez tydzień używa własnej aplikacji zamiast oficjalnej.
 

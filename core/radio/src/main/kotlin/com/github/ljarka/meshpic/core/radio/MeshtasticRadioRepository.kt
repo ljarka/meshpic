@@ -1,5 +1,7 @@
 package com.github.ljarka.meshpic.core.radio
 
+import com.github.ljarka.meshpic.core.model.AddChannelResult
+import com.github.ljarka.meshpic.core.model.ChannelManager
 import com.github.ljarka.meshpic.core.model.FoundRadio
 import com.github.ljarka.meshpic.core.model.IncomingMessage
 import com.github.ljarka.meshpic.core.model.MAX_TEXT_BYTES
@@ -8,10 +10,12 @@ import com.github.ljarka.meshpic.core.model.MessageStore
 import com.github.ljarka.meshpic.core.model.RadioFailure
 import com.github.ljarka.meshpic.core.model.RadioRepository
 import com.github.ljarka.meshpic.core.model.RadioState
+import java.security.SecureRandom
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
@@ -30,7 +34,11 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.runningFold
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import okio.ByteString.Companion.toByteString
+import org.meshtastic.proto.ChannelSettings
 import org.meshtastic.sdk.ChannelIndex
 import org.meshtastic.sdk.ConnectionState
 import org.meshtastic.sdk.InMemoryStorageProvider
@@ -49,20 +57,23 @@ import org.meshtastic.sdk.transport.ble.BleAdapterUnavailableException
 import org.meshtastic.sdk.transport.ble.BleScanner
 
 private const val MILLIS_IN_SECOND = 1000
+private const val NEW_KEY_BYTES = 32
 private const val NEW_MESSAGES_BUFFER = 64
 private const val MAX_WAIT_IN_RADIO_SECONDS = 7 * 24 * 3600L
 
 /**
- * One connection to a Meshtastic radio at a time. Never changes the radio's settings: the SDK's clock
- * sync on connect, which is a write, is switched off.
+ * One connection to a Meshtastic radio at a time. The SDK's clock sync on connect, which is a
+ * write, is switched off; the only change this class makes to the radio is adding a channel.
  */
 internal class MeshtasticRadioRepository(
     private val scope: CoroutineScope,
     private val messages: MessageStore,
     private val memory: RadioMemory,
+    private val backup: ChannelBackup,
     private val nowEpochSeconds: () -> Long = { System.currentTimeMillis() / MILLIS_IN_SECOND },
     private val openTransport: (address: String) -> RadioTransport,
-) : RadioRepository {
+) : RadioRepository,
+    ChannelManager {
     private val mutableState = MutableStateFlow<RadioState>(RadioState.Disconnected)
     override val state: StateFlow<RadioState> = mutableState.asStateFlow()
 
@@ -73,6 +84,8 @@ internal class MeshtasticRadioRepository(
 
     private val mutableNewMessages = MutableSharedFlow<IncomingMessage>(extraBufferCapacity = NEW_MESSAGES_BUFFER)
     override val newMessages: SharedFlow<IncomingMessage> = mutableNewMessages.asSharedFlow()
+
+    private val channelChange = Mutex()
 
     private var session: Job? = null
 
@@ -171,6 +184,46 @@ internal class MeshtasticRadioRepository(
         if (!person.canReceiveDirect) return null
         messages.saveDirect(person.id, person.name)
         return sendDirectMessageEncrypted(nodeId, text)
+    }
+
+    override suspend fun create(name: String): AddChannelResult {
+        val key = ByteArray(NEW_KEY_BYTES).also { SecureRandom().nextBytes(it) }
+        return add(listOf(channelSettings(name.trim(), key.toByteString())))
+    }
+
+    override suspend fun join(link: String): AddChannelResult = add(privateChannels(link))
+
+    override fun readInvite(link: String): List<String> = privateChannels(link).map { it.name }
+
+    override fun inviteLink(conversationId: String): String? {
+        val client = connected ?: return null
+        val channel = client.meshChannels().firstOrNull { it.id == conversationId } ?: return null
+        val settings = client.channels.value?.firstOrNull { it.index == channel.index }?.settings
+        return settings?.let { inviteLink(it) }
+    }
+
+    /** Finishes even when the screen that asked is gone: a half-made change must still be checked. */
+    private suspend fun add(channels: List<ChannelSettings>): AddChannelResult = scope.async {
+        channelChange.withLock { connected?.addAll(channels) ?: AddChannelResult.NotConnected }
+    }.await()
+
+    private suspend fun RadioClient.addAll(channels: List<ChannelSettings>): AddChannelResult {
+        if (channels.isEmpty() || channels.any { !it.isValidPrivate() }) return AddChannelResult.InvalidInvite
+        val results = channels.map { settings ->
+            val id = channelId(settings.name, settings)
+            if (meshChannels().any { it.id == id }) return@map AddChannelResult.AlreadyThere(id, settings.name)
+            val written = try {
+                ChannelWriter(admin, backup).add(settings)
+            } catch (_: MeshtasticException) {
+                WriteResult.Failed
+            }
+            when (written) {
+                WriteResult.Written -> AddChannelResult.Added(id, settings.name)
+                WriteResult.NoRoom -> return AddChannelResult.NoRoom
+                WriteResult.Failed -> return AddChannelResult.Failed
+            }
+        }
+        return results.first()
     }
 
     private suspend fun RadioClient.storeTexts() {
