@@ -34,6 +34,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -52,7 +53,7 @@ private const val BUBBLE_WIDTH = 0.85f
 private const val MAX_INPUT_LINES = 4
 
 @Composable
-fun ChatScreen(route: ChatRoute, onBack: () -> Unit, onInvite: (String, String) -> Unit) {
+fun ChatScreen(route: ChatRoute, onBack: () -> Unit, onInvite: (String, String) -> Unit, onPhoto: (String) -> Unit) {
     val viewModel = hiltViewModel<ChatViewModel, ChatViewModel.Factory> { it.create(route) }
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     // Only while the screen is really visible: a message arriving behind a locked screen stays unread.
@@ -60,7 +61,13 @@ fun ChatScreen(route: ChatRoute, onBack: () -> Unit, onInvite: (String, String) 
         viewModel.onSeen()
         onPauseOrDispose { }
     }
-    ChatContent(state, onBack, viewModel::onSend, onInvite = { onInvite(route.conversationId, route.name) })
+    ChatContent(
+        state,
+        onBack,
+        viewModel::onSend,
+        onInvite = { onInvite(route.conversationId, route.name) },
+        onPhoto = { onPhoto(route.name) },
+    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -70,6 +77,7 @@ fun ChatContent(
     onBack: () -> Unit,
     onSend: (String) -> Unit,
     onInvite: () -> Unit,
+    onPhoto: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
@@ -89,7 +97,7 @@ fun ChatContent(
                 },
             )
         },
-        bottomBar = { MessageInput(enabled = state.access.canSend, onSend = onSend) },
+        bottomBar = { MessageInput(enabled = state.access.canSend, onSend = onSend, onPhoto = onPhoto) },
     ) { padding ->
         val messages = state.messages
         when {
@@ -181,7 +189,7 @@ private fun MessageBubble(message: ChatMessage, today: LocalDate) {
 }
 
 @Composable
-private fun MessageInput(enabled: Boolean, onSend: (String) -> Unit) {
+private fun MessageInput(enabled: Boolean, onSend: (String) -> Unit, onPhoto: () -> Unit) {
     var text by rememberSaveable { mutableStateOf("") }
     val tooLong = !fits(text)
     Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
@@ -189,6 +197,10 @@ private fun MessageInput(enabled: Boolean, onSend: (String) -> Unit) {
             Modifier.fillMaxWidth().navigationBarsPadding().imePadding().padding(Dimens.SpaceS),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            // Works without a radio too: preparing a photo sends nothing.
+            IconButton(onClick = onPhoto) {
+                Icon(painterResource(R.drawable.chat_photo), stringResource(R.string.chat_photo))
+            }
             OutlinedTextField(
                 value = text,
                 onValueChange = { text = it },

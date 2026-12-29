@@ -9,6 +9,10 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class ChatRoute(val conversationId: String, val name: String)
 
-fun NavGraphBuilder.chatScreen(onBack: () -> Unit, onInvite: (conversationId: String, name: String) -> Unit) {
-    composable<ChatRoute> { ChatScreen(it.toRoute<ChatRoute>(), onBack, onInvite) }
+fun NavGraphBuilder.chatScreen(
+    onBack: () -> Unit,
+    onInvite: (conversationId: String, name: String) -> Unit,
+    onPhoto: (name: String) -> Unit,
+) {
+    composable<ChatRoute> { ChatScreen(it.toRoute<ChatRoute>(), onBack, onInvite, onPhoto) }
 }

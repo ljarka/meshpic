@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="picture_title">Zdjęcie do: %1$s</string>
+    <string name="picture_back">Wstecz</string>
+    <string name="picture_intro_title">Zdjęcie w jednej wiadomości radiowej</string>
+    <string name="picture_intro_body">Radio przenosi bardzo mało, więc druga osoba dostanie rozmyty obraz i Twój opis. Później AI odtworzy z nich zdjęcie.</string>
+    <string name="picture_camera">Zrób zdjęcie</string>
+    <string name="picture_gallery">Wybierz z galerii</string>
+    <string name="picture_camera_again">Zrób inne</string>
+    <string name="picture_gallery_again">Wybierz inne</string>
+    <string name="picture_unreadable">Nie da się otworzyć tego zdjęcia. Spróbuj z innym.</string>
+    <string name="picture_no_camera">Na tym telefonie nie ma aplikacji aparatu.</string>
+    <string name="picture_preview_title">Tak zobaczy to druga osoba</string>
+    <string name="picture_preview_description">Rozmyty podgląd zdjęcia</string>
+    <string name="picture_original">Twoje zdjęcie</string>
+    <string name="picture_caption">Co jest na zdjęciu?</string>
+    <string name="picture_caption_hint">Kilka słów po angielsku, np. brown dog on a sunny beach</string>
+    <string name="picture_caption_too_long">Ostatnie słowa się nie zmieszczą</string>
+    <string name="picture_caption_not_english">Wysyłane są tylko angielskie litery, więc opisz zdjęcie po angielsku</string>
+    <string name="picture_size">Mieści się w jednej wiadomości: %1$d z %2$d bajtów</string>
+    <string name="picture_send">Wyślij</string>
+    <string name="picture_send_later">Wysyłanie zdjęć pojawi się w jednej z następnych wersji.</string>
+</resources>

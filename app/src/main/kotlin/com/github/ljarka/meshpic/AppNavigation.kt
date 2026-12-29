@@ -33,6 +33,8 @@ import com.github.ljarka.meshpic.feature.conversations.ConversationsRoute
 import com.github.ljarka.meshpic.feature.conversations.conversationsScreen
 import com.github.ljarka.meshpic.feature.people.PeopleRoute
 import com.github.ljarka.meshpic.feature.people.peopleScreen
+import com.github.ljarka.meshpic.feature.picture.PictureRoute
+import com.github.ljarka.meshpic.feature.picture.pictureScreen
 import com.github.ljarka.meshpic.feature.radio.RadioRoute
 import com.github.ljarka.meshpic.feature.radio.RadioScreen
 import com.github.ljarka.meshpic.feature.radio.radioScreen
@@ -78,7 +80,9 @@ fun AppNavHost(hasKnownRadio: Boolean, openRoute: Any?, onRouteOpened: () -> Uni
             chatScreen(
                 onBack = navController::popBackStack,
                 onInvite = { id, name -> navController.navigate(InviteRoute(id, name)) },
+                onPhoto = { name -> navController.navigate(PictureRoute(name)) },
             )
+            pictureScreen(onBack = navController::popBackStack)
             channelsScreens(
                 onBack = navController::popBackStack,
                 // Back from the invitation leads to the new conversation, not to the form.

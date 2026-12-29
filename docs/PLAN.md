@@ -75,6 +75,12 @@ Może iść równolegle z laboratorium, bo nie zależy od bramki 1. Zaczyna od T
 - [ ] **T-214. Dołączanie do kanału.** Z linku działa w testach. Brakuje skanowania kodu w aplikacji (uprawnienie do
   aparatu) i próby z drugim radiem. Potem usuwanie kanału i przywracanie z kopii.
 
+- [x] **T-215. Zdjęcie w aplikacji, bez wysyłania.** Aparat lub galeria bez żadnych uprawnień, opis wpisywany ręcznie po
+  angielsku, podgląd tego, co dotrze. Kodek `:core:codec` zgodny z laboratorium. Sprawdzone na emulatorze 2026-12-29
+  (galeria, aparat, obrót ekranu).
+- [ ] **T-216. Wysyłanie i odbieranie zdjęć.** Port `PRIVATE_APP`, potwierdzenie, plamka z opisem w rozmowie. Wymaga zgody
+  właściciela na nadawanie i zamrożenia formatu; odbiór da się sprawdzić dopiero z drugim radiem.
+
 **Bramka 1R.** Właściciel przez tydzień używa własnej aplikacji zamiast oficjalnej.
 
 ## Etap 2: obrazy w aplikacji, z udawanym radiem (0 zł)

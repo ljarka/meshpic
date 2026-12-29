@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="picture_title">Photo to %1$s</string>
+    <string name="picture_back">Back</string>
+    <string name="picture_intro_title">A photo in one radio message</string>
+    <string name="picture_intro_body">Radio carries very little, so the other person gets a blurred picture and your description. Later AI will redraw the photo from them.</string>
+    <string name="picture_camera">Take a photo</string>
+    <string name="picture_gallery">Choose from gallery</string>
+    <string name="picture_camera_again">Take another</string>
+    <string name="picture_gallery_again">Choose another</string>
+    <string name="picture_unreadable">This photo can\'t be opened. Try another one.</string>
+    <string name="picture_no_camera">There is no camera app on this phone.</string>
+    <string name="picture_preview_title">The other person will see</string>
+    <string name="picture_preview_description">Blurred preview of the photo</string>
+    <string name="picture_original">Your photo</string>
+    <string name="picture_caption">What is in the photo?</string>
+    <string name="picture_caption_hint">A few words in English, for example: brown dog on a sunny beach</string>
+    <string name="picture_caption_too_long">The last words don\'t fit</string>
+    <string name="picture_caption_not_english">Only English letters are sent, so describe it in English</string>
+    <string name="picture_size">Fits in one message: %1$d of %2$d bytes</string>
+    <string name="picture_send">Send</string>
+    <string name="picture_send_later">Sending photos will come in one of the next versions.</string>
+</resources>

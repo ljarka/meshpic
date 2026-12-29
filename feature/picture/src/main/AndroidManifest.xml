@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- No camera permission: the phone's own camera app takes the photo and writes it to this provider. -->
+    <application>
+        <provider
+            android:name=".CameraFileProvider"
+            android:authorities="${applicationId}.camera"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/picture_camera_paths" />
+        </provider>
+    </application>
+
+</manifest>

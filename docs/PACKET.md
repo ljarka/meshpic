@@ -28,6 +28,11 @@ są w nagłówku, choć Meshtastic nadawcę podaje sam.
 Kandydat: DCT w przestrzeni jasność + dwa kolory, więcej współczynników na jasność, stałe tablice kwantyzacji,
 arytmetyka całkowita. Podział bajtów między opis a miniaturę ustala T-107.
 
+## Rysunek (później)
+
+Rodzaj 3 zostawiamy na obraz z kreskami wektorowymi obok miniatury (T-108). Starsza aplikacja pokaże wtedy
+„nowsza wersja”.
+
 ## Odporność
 
 Nieznana wersja, zła długość lub nieznany słownik: pakiet zapisujemy, pokazujemy „nowsza wersja”, bez awarii.

@@ -17,6 +17,7 @@ The receiver doesn't get your photo but an AI's idea of it, and the app will alw
 |---|---|
 | Find and connect to a radio over Bluetooth | |
 | Creating private channels and inviting with a QR code or link | Scanning an invitation in the app |
+| Taking or choosing a photo and seeing what 165 bytes of it look like | Sending it, and AI that redraws it |
 | Text messages on channels, kept on the phone | Pictures, with AI models downloaded after install |
 | Private messages to one person, always encrypted | |
 | Receiving in the background, with notifications | |

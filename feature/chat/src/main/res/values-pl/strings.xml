@@ -17,4 +17,5 @@
     <string name="chat_status_unconfirmed">wysłana, ale żadne radio nie odpowiedziało</string>
     <string name="chat_status_not_sent">niewysłana</string>
     <string name="chat_invite">Zaproś</string>
+    <string name="chat_photo">Dodaj zdjęcie</string>
 </resources>

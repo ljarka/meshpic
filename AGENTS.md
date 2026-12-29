@@ -35,6 +35,7 @@ table below says.
 | Module | Scope | Status |
 |---|---|---|
 | `:core:model` | Domain models, cross-feature contracts, `pollEvery`, `TimeSource` | done |
+| `:core:codec` | One picture in 165 bytes: caption and blurred preview, same format as `lab/` | not sent yet |
 | `:core:ui` | `AppTheme`, design tokens, shared components (`LoadingState`, `MessageState`) | done |
 | `:core:testing` | `appPaparazzi()`, `snap(dark)`: deterministic screenshot helpers (tests only) | done |
 | `:core:radio` | Meshtastic SDK adapter behind `RadioRepository`; the only module that sees the SDK | read only |
@@ -43,6 +44,7 @@ table below says.
 | `:feature:people` | Everybody the radio has heard | |
 | `:feature:channels` | Create a private channel, invite, join | writes to the radio through `ChannelManager` |
 | `:feature:chat` | Messages of one channel or person | |
+| `:feature:picture` | Take or choose a photo and see what the other person will get | sends nothing |
 | `:feature:radio` | Find a radio, connect, show channels and nodes | read only |
 | `:app` | Thin shell: `MainActivity`, `AppNavHost`, Hilt composition root (`AppModule`) | done |
 

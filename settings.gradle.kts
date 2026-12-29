@@ -23,6 +23,7 @@ dependencyResolutionManagement {
 rootProject.name = "meshpic"
 include(":app")
 include(":core:model")
+include(":core:codec")
 include(":core:database")
 include(":core:radio")
 include(":core:ui")
@@ -32,3 +33,4 @@ include(":feature:chat")
 include(":feature:conversations")
 include(":feature:people")
 include(":feature:channels")
+include(":feature:picture")
