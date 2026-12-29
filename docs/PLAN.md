@@ -39,6 +39,16 @@ Wnioski ze strojenia (mała próba, ocena programem CLIP, więc tylko wskazówka
 - Większa miniatura z trzech pakietów nie dała wyraźnej poprawy, więc D2 zostaje.
 - Na świeżym zestawie program rozpoznał 4 z 10 obrazów. Rozstrzyga człowiek.
 
+- [ ] **T-108. Rysunek zamiast plamki** (pomysł właściciela, 2026-12-29). Kreski wektorowe: sieć HED wskazuje linie, które
+  narysowałby człowiek, a pakiet niesie tylko punkty załamania. Prosta scena to 50–80 B, złożona do 125 B. U odbiorcy AI
+  (ControlNet scribble) rysuje według kresek. Wnioski:
+  - Same kreski gubią kolory. Najlepsze jest połączenie: kreski i 32 B rozmytego koloru.
+  - Linie trzeba wygładzić i prowadzić nimi tylko pierwszą połowę rysowania, inaczej wychodzi „origami”.
+  - Program ocenia połączenie podobnie jak plamkę (8 z 12 wobec 7 z 12, na świeżym zestawie 4 z 10 wobec 4 z 10). Na oko
+    układ bywa wierniejszy, ale sceny pełne szczegółów (kuchnia, pizza) zyskują mało.
+  - Koszt: dwa dodatkowe modele, u nadawcy ok. 30 MB, u odbiorcy ok. 720 MB. Szybkość na telefonie niezmierzona.
+  - Czeka na ocenę ludzi: `lab/page.py blind drawing`. Potem decyzja D3 i format pakietu.
+
 **Bramka 1.** Idziemy dalej, jeśli w ślepym teście co najmniej dwóch osób wariant C ma **≥ 80%** trafień
 (zgadywanie daje 25%) i oceniający wolą C od A w **≥ 70%** par. Gdy C przegrywa, a D wygrywa, wracamy do decyzji D2.
 

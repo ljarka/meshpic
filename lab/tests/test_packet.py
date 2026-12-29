@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from meshpic_lab import thumb
+from meshpic_lab import drawing, thumb
 from meshpic_lab.caption import CaptionCodec, normalise
 from meshpic_lab.packet import HEADER, LIMIT, RATIOS, BadPacket, pack, unpack
 from meshpic_lab.rangecoder import MAX_TOTAL, Decoder, Encoder
@@ -87,3 +87,17 @@ def test_strong_contrast_fits_in_one_packet(codec):
         stripes = np.indices((64, 64)).sum(axis=0) // period % 2 * 255
         image = Image.fromarray(np.stack([stripes, 255 - stripes, stripes], axis=2).astype(np.uint8))
         assert unpack(pack(image, "stripes", codec), codec).caption == "stripes"
+
+
+def test_drawing_survives_the_trip():
+    strokes = [[(3, 4), (30, 4), (30, 40)], [(79, 59), (60, 50)]]
+    assert drawing.decode(drawing.encode(strokes)) == strokes
+    rings = np.zeros((60, 80))
+    for x in range(10, 71, 12):
+        rings[10:50, x] = rings[10:50:39, 10:70] = 1.0
+    for limit in (20, 60, 100):
+        data = drawing.trace(rings, limit)
+        assert len(data) <= limit and drawing.decode(data)
+    rng = random.Random(3)
+    for _ in range(500):
+        drawing.draw(drawing.decode(rng.randbytes(rng.randrange(130))), 4 / 3, (320, 240))

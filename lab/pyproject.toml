@@ -8,8 +8,10 @@ dependencies = [
     "diffusers>=0.44,<0.45",
     "huggingface-hub",
     "numpy",
+    "opencv-python-headless>=5.1.0.95",
     "pillow",
     "safetensors",
+    "scikit-image>=0.26.0",
     "torch",
     "transformers",
 ]
