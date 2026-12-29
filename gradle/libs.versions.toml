@@ -56,6 +56,7 @@ meshtastic-core = { group = "org.meshtastic", name = "sdk-core", version.ref = "
 meshtastic-ble = { group = "org.meshtastic", name = "sdk-transport-ble", version.ref = "meshtastic" }
 meshtastic-serial-jvm = { group = "org.meshtastic", name = "sdk-transport-serial-jvm", version.ref = "meshtastic" }
 kotlin-metadata-jvm = { group = "org.jetbrains.kotlin", name = "kotlin-metadata-jvm", version.ref = "kotlinMetadata" }
+meshtastic-testing-jvm = { group = "org.meshtastic", name = "sdk-testing-jvm", version.ref = "meshtastic" }
 jserialcomm = { group = "com.fazecast", name = "jSerialComm", version.ref = "jserialcomm" }
 # optional: network
 retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }

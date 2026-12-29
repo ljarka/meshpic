@@ -38,7 +38,7 @@ class RadioScreenshotTest {
     )
 
     private fun shot(state: RadioUiState, dark: Boolean = false) =
-        paparazzi.snap(dark = dark) { RadioContent(state, {}, {}, {}, {}) }
+        paparazzi.snap(dark = dark) { RadioContent(state, {}, {}, {}, {}, {}) }
 
     @Test
     fun permission() = shot(RadioUiState.PermissionNeeded)

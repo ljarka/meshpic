@@ -43,8 +43,10 @@ Może iść równolegle z laboratorium, bo nie zależy od bramki 1. Zaczyna od T
   aplikacja jest otwarta. Na telefonie działa wyszukanie i połączenie (2026-12-29). Do sprawdzenia: parowanie od zera
   i ponowne łączenie po utracie zasięgu.
 - [x] **T-211. Lista kanałów i węzłów, tylko odczyt.** 6 kanałów i 79 węzłów z radia właściciela, przez USB
-  i przez Bluetooth na telefonie (2026-12-29). Do poprawy: numer kanału na liście, bo nazwy się powtarzają.
+  i przez Bluetooth na telefonie (2026-12-29). Lista pokazuje numer kanału, bo nazwy się powtarzają.
 - [ ] **T-212. Wiadomości.** Odbiór i wysyłanie tekstu na wybranym kanale, historia na telefonie, stan dostarczenia.
+  Działa (2026-12-29): pierwsza wiadomość wysłana z telefonu na prywatnym kanale; żadne radio jej nie potwierdziło.
+  Do sprawdzenia: odbiór z prawdziwej sieci. Brakuje: wiadomości bezpośrednich (dziś są pomijane) i odbioru w tle.
 - [ ] **T-213. Tworzenie kanału.** Nazwa, losowy klucz, pierwsze wolne miejsce, kopia przed zmianą, QR, dołączanie.
   *Gotowe:* nowy kanał widać też w oficjalnej aplikacji, a pozostałe są bez zmian. Pierwszy zapis za zgodą właściciela.
 

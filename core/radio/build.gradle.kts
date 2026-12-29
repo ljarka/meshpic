@@ -13,6 +13,7 @@ dependencies {
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.meshtastic.testing.jvm) { isTransitive = false }
     // Only for UsbRadioCheck: reads a real radio plugged into the computer.
     // The JVM variant, without its dependencies: the Android ones are already here.
     testImplementation(libs.meshtastic.serial.jvm) { isTransitive = false }

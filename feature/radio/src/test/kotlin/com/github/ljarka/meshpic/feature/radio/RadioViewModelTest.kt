@@ -44,6 +44,8 @@ class RadioViewModelTest {
             connectedTo = address
         }
 
+        override suspend fun send(channelId: String, text: String) = Unit
+
         override fun disconnect() {
             state.value = RadioState.Disconnected
         }

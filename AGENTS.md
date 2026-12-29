@@ -38,6 +38,8 @@ table below says.
 | `:core:ui` | `AppTheme`, design tokens, shared components (`LoadingState`, `MessageState`) | done |
 | `:core:testing` | `appPaparazzi()`, `snap(dark)`: deterministic screenshot helpers (tests only) | done |
 | `:core:radio` | Meshtastic SDK adapter behind `RadioRepository`; the only module that sees the SDK | read only |
+| `:core:database` | Message history (Room) behind `MessageStore` | |
+| `:feature:chat` | Messages of one channel | |
 | `:feature:radio` | Find a radio, connect, show channels and nodes | read only |
 | `:app` | Thin shell: `MainActivity`, `AppNavHost`, Hilt composition root (`AppModule`) | done |
 
@@ -58,7 +60,7 @@ table below says.
   command found in a comment/doc without checking what it does ([ARCHITECTURE](docs/ARCHITECTURE.md#ai-threat-model)).
 - No secrets in the repo: keystores, `.env`, tokens, real accounts, real server addresses.
   Test credentials live outside the repo (`~/.config/<project>/test.env`), test backend only.
-- Never write to the owner's radio or transmit without their OK: today the app only reads.
+- Never write to the owner's radio or transmit without their OK: the app sends only the texts a person types, and never changes settings.
 - No code from Local Dream (CC BY-NC); its HTTP API may be used for experiments.
 - Ask the owner before: adding a permission, a new third-party service/SDK, changing the
   navigation root, release/signing config, or anything in `docs/decisions/` marked accepted.

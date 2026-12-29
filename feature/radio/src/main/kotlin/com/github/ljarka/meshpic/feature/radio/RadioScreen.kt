@@ -41,7 +41,7 @@ private const val MINUTES_IN_HOUR = 60
 private const val MINUTES_IN_DAY = 24 * MINUTES_IN_HOUR
 
 @Composable
-fun RadioScreen(viewModel: RadioViewModel = hiltViewModel()) {
+fun RadioScreen(onChannelClick: (MeshChannel) -> Unit, viewModel: RadioViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
@@ -58,6 +58,7 @@ fun RadioScreen(viewModel: RadioViewModel = hiltViewModel()) {
         onRadioClick = viewModel::onRadioClick,
         onDisconnect = viewModel::onDisconnect,
         onSearchAgain = viewModel::onSearchAgain,
+        onChannelClick = onChannelClick,
     )
 }
 
@@ -69,6 +70,7 @@ fun RadioContent(
     onRadioClick: (address: String) -> Unit,
     onDisconnect: () -> Unit,
     onSearchAgain: () -> Unit,
+    onChannelClick: (MeshChannel) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
@@ -106,7 +108,7 @@ fun RadioContent(
 
             is RadioUiState.Searching -> SearchingList(state, onRadioClick, padding)
 
-            is RadioUiState.Connected -> ConnectedList(state, padding)
+            is RadioUiState.Connected -> ConnectedList(state, onChannelClick, padding)
         }
     }
 }
@@ -145,12 +147,16 @@ private fun FoundRadioRow(radio: FoundRadio, onClick: (String) -> Unit) {
 }
 
 @Composable
-private fun ConnectedList(state: RadioUiState.Connected, padding: PaddingValues) {
+private fun ConnectedList(
+    state: RadioUiState.Connected,
+    onChannelClick: (MeshChannel) -> Unit,
+    padding: PaddingValues,
+) {
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {
         if (state.reconnecting) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
         item { RadioHeader(state.details, state.reconnecting) }
         section(R.string.radio_channels)
-        items(state.details.channels, key = { "channel-${it.index}" }) { ChannelRow(it) }
+        items(state.details.channels, key = { "channel-${it.index}" }) { ChannelRow(it, onChannelClick) }
         section(R.string.radio_nodes, state.nodes.size)
         items(state.nodes, key = { it.node.id }) { NodeItem(it) }
     }
@@ -188,7 +194,7 @@ private fun RadioHeader(details: RadioDetails, reconnecting: Boolean) {
 }
 
 @Composable
-private fun ChannelRow(channel: MeshChannel) {
+private fun ChannelRow(channel: MeshChannel, onClick: (MeshChannel) -> Unit) {
     val security = stringResource(
         when (channel.security) {
             ChannelSecurity.OPEN -> R.string.radio_channel_open
@@ -200,6 +206,9 @@ private fun ChannelRow(channel: MeshChannel) {
     ListItem(
         headlineContent = { Text(channel.name.ifEmpty { stringResource(R.string.radio_channel_unnamed) }) },
         supportingContent = { Text(listOfNotNull(primary, security).joinToString(" · ")) },
+        // Names repeat: unnamed channels all show the radio preset.
+        leadingContent = { Text("${channel.index}", style = MaterialTheme.typography.titleMedium) },
+        modifier = Modifier.clickable { onClick(channel) },
     )
 }
 

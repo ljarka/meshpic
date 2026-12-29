@@ -23,7 +23,9 @@ dependencyResolutionManagement {
 rootProject.name = "meshpic"
 include(":app")
 include(":core:model")
+include(":core:database")
 include(":core:radio")
 include(":core:ui")
 include(":core:testing")
 include(":feature:radio")
+include(":feature:chat")

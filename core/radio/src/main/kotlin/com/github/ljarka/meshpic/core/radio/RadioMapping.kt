@@ -4,6 +4,7 @@ import com.github.ljarka.meshpic.core.model.ChannelSecurity
 import com.github.ljarka.meshpic.core.model.MeshChannel
 import com.github.ljarka.meshpic.core.model.MeshNode
 import com.github.ljarka.meshpic.core.model.RadioDetails
+import okio.Buffer
 import okio.ByteString.Companion.toByteString
 import org.meshtastic.proto.Channel
 import org.meshtastic.proto.ChannelSettings
@@ -17,6 +18,7 @@ import org.meshtastic.sdk.effectivePsk
 import org.meshtastic.sdk.toBatteryStatus
 
 private const val PRIVATE_KEY_MIN_BYTES = 16
+private const val CHANNEL_ID_LENGTH = 32
 
 /** Turns SDK types into the app's own. Channel keys stop here: only their strength goes further. */
 internal fun radioDetails(
@@ -47,15 +49,22 @@ internal fun meshChannels(channels: List<Channel>, lora: Config.LoRaConfig?): Li
         .map { channel ->
             val settings = channel.settings ?: ChannelSettings.Builder().build()
             val isPrimary = channel.role == Channel.Role.PRIMARY
+            val name = settings.name.ifEmpty { presetName(lora) }
+            // Firmware: a secondary channel without a key uses the primary channel's key.
+            val keySource = if (settings.psk.size == 0 && !isPrimary) primary ?: settings else settings
             MeshChannel(
                 index = channel.index,
-                name = settings.name.ifEmpty { presetName(lora) },
+                name = name,
                 isPrimary = isPrimary,
-                // Firmware: a secondary channel without a key uses the primary channel's key.
-                security = (if (settings.psk.size == 0 && !isPrimary) primary ?: settings else settings).security(),
+                security = keySource.security(),
+                id = channelId(name, keySource),
             )
         }
 }
+
+/** One-way: the key can't be read back. Kept on the phone only. */
+private fun channelId(name: String, keySource: ChannelSettings): String =
+    Buffer().writeUtf8(name).writeByte(0).write(keySource.effectivePsk()).sha256().hex().take(CHANNEL_ID_LENGTH)
 
 /** An unnamed channel shows the radio preset, e.g. "MediumFast", like the official app. */
 private fun presetName(lora: Config.LoRaConfig?): String =

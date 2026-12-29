@@ -18,7 +18,14 @@ enum class ChannelSecurity {
     PRIVATE,
 }
 
-data class MeshChannel(val index: Int, val name: String, val isPrimary: Boolean, val security: ChannelSecurity)
+data class MeshChannel(
+    val index: Int,
+    val name: String,
+    val isPrimary: Boolean,
+    val security: ChannelSecurity,
+    /** The same for every slot and radio with this name and key, so history follows the channel. */
+    val id: String = "$index",
+)
 
 data class MeshNode(
     val id: String,
@@ -53,7 +60,8 @@ sealed interface RadioState {
 enum class RadioFailure { BLUETOOTH_OFF, NOT_REACHABLE, UNSUPPORTED_FIRMWARE }
 
 /**
- * The mesh radio. Implemented by `:core:radio`; it reads only and never changes the radio's settings.
+ * The mesh radio. Implemented by `:core:radio`; it never changes the radio's settings.
+ * Texts arriving on channels go to [MessageStore] whichever screen is open.
  * The caller holds the Bluetooth permissions before calling [scan] or [connect].
  */
 interface RadioRepository {
@@ -63,6 +71,12 @@ interface RadioRepository {
     fun scan(): Flow<List<FoundRadio>>
 
     fun connect(address: String)
+
+    /**
+     * Sends a text of up to [MAX_TEXT_BYTES] to everybody on the channel and records it, with its fate,
+     * in [MessageStore]. Without a connection, or without that channel in the radio, it isn't transmitted.
+     */
+    suspend fun send(channelId: String, text: String)
 
     /** Frees the radio, so another app can use it. */
     fun disconnect()

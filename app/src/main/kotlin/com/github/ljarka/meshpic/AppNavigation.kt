@@ -4,6 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
+import com.github.ljarka.meshpic.feature.chat.ChatRoute
+import com.github.ljarka.meshpic.feature.chat.chatScreen
 import com.github.ljarka.meshpic.feature.radio.RadioRoute
 import com.github.ljarka.meshpic.feature.radio.radioScreen
 
@@ -16,6 +18,7 @@ import com.github.ljarka.meshpic.feature.radio.radioScreen
 fun AppNavHost(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
     NavHost(navController = navController, startDestination = RadioRoute, modifier = modifier) {
-        radioScreen()
+        radioScreen(onChannelClick = { navController.navigate(ChatRoute(it.id, it.name)) })
+        chatScreen(onBack = navController::popBackStack)
     }
 }

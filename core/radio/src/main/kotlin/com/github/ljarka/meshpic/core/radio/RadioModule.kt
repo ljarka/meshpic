@@ -1,5 +1,6 @@
 package com.github.ljarka.meshpic.core.radio
 
+import com.github.ljarka.meshpic.core.model.MessageStore
 import com.github.ljarka.meshpic.core.model.RadioRepository
 import dagger.Module
 import dagger.Provides
@@ -16,8 +17,9 @@ import org.meshtastic.sdk.transport.ble.BleTransport
 internal object RadioModule {
     @Provides
     @Singleton
-    fun radioRepository(): RadioRepository = MeshtasticRadioRepository(
+    fun radioRepository(messages: MessageStore): RadioRepository = MeshtasticRadioRepository(
         scope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
+        messages = messages,
         openTransport = { address -> BleTransport(address) },
     )
 }

@@ -10,7 +10,7 @@ Why: [ADR 0006](../../docs/decisions/0006-meshtastic-sdk.md).
 | `RadioModule.kt` | Hilt binding, Bluetooth transport |
 | `UsbRadioCheck.kt` (test) | The same repository against a real radio on USB, on request |
 
-- **Read only.** The SDK's clock sync on connect is a write, so it is off.
+- **Never changes settings.** The SDK's clock sync on connect is a write, so it is off.
 - Never put a channel key in a model, log or exception message.
 - A secondary channel without a key uses the primary channel's key.
 - No foreground service yet: Android may drop the link when the app is in the background.

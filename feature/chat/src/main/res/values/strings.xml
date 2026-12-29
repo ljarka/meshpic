@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_back">Back</string>
+    <string name="chat_not_connected">Radio not connected</string>
+    <string name="chat_private">Private key</string>
+    <string name="chat_public">Anyone can read this</string>
+    <string name="chat_empty_title">No messages yet</string>
+    <string name="chat_empty_body">Messages arrive while Meshpic is connected to the radio.</string>
+    <string name="chat_hint">Message</string>
+    <string name="chat_send">Send</string>
+    <string name="chat_too_long">Too long for one packet</string>
+    <string name="chat_status_sending">sending…</string>
+    <string name="chat_status_confirmed">passed on by another radio</string>
+    <string name="chat_status_unconfirmed">sent, not confirmed</string>
+    <string name="chat_status_not_sent">not sent</string>
+</resources>
