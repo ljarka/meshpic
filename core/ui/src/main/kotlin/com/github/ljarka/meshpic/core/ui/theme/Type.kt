@@ -2,5 +2,5 @@ package com.github.ljarka.meshpic.core.ui.theme
 
 import androidx.compose.material3.Typography
 
-/** Material 3 type scale. Customize from the "Design" section of docs/REQUIREMENTS.md. */
+/** Material 3 type scale. Customize from the "Design" section of docs/SPEC.md. */
 val AppTypography = Typography()

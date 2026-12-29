@@ -16,3 +16,4 @@ or a new ADR that supersedes it, never a silent edit.
 | [0003](0003-deterministic-screenshot-tests.md) | Paparazzi screenshot tests under a fixed runtime |
 | [0004](0004-agent-guardrails.md) | Guardrails for agent changes: scope, secrets, debt radar, KPIs |
 | [0005](0005-serial-ksp.md) | One KSP task at a time (parallel KSP2 lost Hilt code) |
+| [0006](0006-meshtastic-sdk.md) | Meshtastic SDK behind `:core:radio`, GPL-3.0 |

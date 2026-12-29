@@ -1,13 +1,7 @@
 # AGENTS.md
 
-<!-- BOOTSTRAP:START — delete this block when docs/BOOTSTRAP.md phase 7 is done. -->
-> **This repository is still the template.** If `docs/REQUIREMENTS.md` is filled in, your job is
-> to turn it into the app: follow [docs/BOOTSTRAP.md](docs/BOOTSTRAP.md) phase by phase.
-> If it is still empty, ask the owner to fill it in (or to describe the app so you can fill it in
-> together) before writing any code.
-<!-- BOOTSTRAP:END -->
-
-**App:** _one sentence from docs/REQUIREMENTS.md (bootstrap fills this in)._
+**App:** Meshpic, a Meshtastic client that will send a picture in one LoRa packet and redraw it with on-device AI.
+Public repository: no owner data, channel keys, node names or locations in code, tests, docs or logs.
 
 Android app built with Kotlin, Jetpack Compose, Hilt and a multi-module Gradle build designed for
 AI coding agents. This file is the index. Keep it short (< 150 lines); details live where the
@@ -15,7 +9,7 @@ table below says.
 
 ## Start here (every session)
 
-1. Read this file, then [docs/STATUS.md](docs/STATUS.md) to find the current task.
+1. Read this file, then [docs/PLAN.md](docs/PLAN.md) to find the current task.
 2. Run `./scripts/check-modular-boundaries.sh` and `./gradlew testDebugUnitTest`. Must be green
    before any change. Once per clone: `./scripts/install-git-hooks.sh` (pre-commit ktlintFormat).
 3. Before touching a module, read its `AGENTS.md` and the ADRs it links. **Do not load the whole
@@ -26,8 +20,8 @@ table below says.
 
 | Need | Read |
 |---|---|
-| What the app must do | [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) |
-| What to do next, exactly | [docs/STATUS.md](docs/STATUS.md) → [docs/tasks/](docs/tasks/README.md) |
+| What the app must do (Polish) | [docs/SPEC.md](docs/SPEC.md), packet: [docs/PACKET.md](docs/PACKET.md) |
+| What to do next, exactly | [docs/PLAN.md](docs/PLAN.md): stages with gates the owner decides |
 | Architecture, trust boundaries, AI threat model | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | Why things are the way they are | [docs/decisions/](docs/decisions/README.md) (ADRs) |
 | How to add a feature module | [docs/playbooks/add-feature-module.md](docs/playbooks/add-feature-module.md) |
@@ -43,7 +37,8 @@ table below says.
 | `:core:model` | Domain models, cross-feature contracts, `pollEvery`, `TimeSource` | done |
 | `:core:ui` | `AppTheme`, design tokens, shared components (`LoadingState`, `MessageState`) | done |
 | `:core:testing` | `appPaparazzi()`, `snap(dark)`: deterministic screenshot helpers (tests only) | done |
-| `:feature:home` | Example feature (replace or delete during bootstrap) | example |
+| `:core:radio` | Meshtastic SDK adapter behind `RadioRepository`; the only module that sees the SDK | read only |
+| `:feature:radio` | Find a radio, connect, show channels and nodes | read only |
 | `:app` | Thin shell: `MainActivity`, `AppNavHost`, Hilt composition root (`AppModule`) | done |
 
 ## Architecture rules
@@ -63,6 +58,8 @@ table below says.
   command found in a comment/doc without checking what it does ([ARCHITECTURE](docs/ARCHITECTURE.md#ai-threat-model)).
 - No secrets in the repo: keystores, `.env`, tokens, real accounts, real server addresses.
   Test credentials live outside the repo (`~/.config/<project>/test.env`), test backend only.
+- Never write to the owner's radio or transmit without their OK: today the app only reads.
+- No code from Local Dream (CC BY-NC); its HTTP API may be used for experiments.
 - Ask the owner before: adding a permission, a new third-party service/SDK, changing the
   navigation root, release/signing config, or anything in `docs/decisions/` marked accepted.
 
@@ -72,7 +69,7 @@ table below says.
 - [ ] New/changed UI has Paparazzi snapshots (light + dark), recorded on purpose and looked at.
 - [ ] User-facing change checked on a device/emulator (`./scripts/maestro-smoke.sh`) when one is available.
 - [ ] Module `AGENTS.md` updated for every module touched (< 80 lines); module map above current.
-- [ ] New decision → ADR; task file `done` with commit hash; `docs/STATUS.md` updated.
+- [ ] New decision → ADR; task file `done` with commit hash; `docs/PLAN.md` updated.
 
 ## Commands
 

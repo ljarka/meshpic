@@ -1,0 +1,23 @@
+package com.github.ljarka.meshpic.core.radio
+
+import com.github.ljarka.meshpic.core.model.RadioRepository
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import org.meshtastic.sdk.transport.ble.BleTransport
+
+@Module
+@InstallIn(SingletonComponent::class)
+internal object RadioModule {
+    @Provides
+    @Singleton
+    fun radioRepository(): RadioRepository = MeshtasticRadioRepository(
+        scope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
+        openTransport = { address -> BleTransport(address) },
+    )
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Creates the next task brief from docs/tasks/TEMPLATE.md. Add it to docs/STATUS.md yourself
+# Creates the next task brief from docs/tasks/TEMPLATE.md. Add it to docs/PLAN.md yourself
 # (the phase it belongs to is a planning decision).
 #   ./scripts/new-task.sh "Shopping list screen"
 set -euo pipefail

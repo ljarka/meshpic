@@ -39,9 +39,10 @@ Kolejność zaczyna od ryzyka. Po każdym etapie jest **bramka**: decyduje wła�
 Może iść równolegle z laboratorium, bo nie zależy od bramki 1. Zaczyna od T-201 (szkielet).
 
 - [ ] **T-210. Połączenie Bluetooth.** Wyszukanie radia, parowanie PIN-em z ekranu, stan połączenia, ponowne łączenie.
-  Przez `meshtastic-sdk` (`sdk-core`, `sdk-transport-ble`). Najpierw zgoda właściciela na GPL-3.0 i próba: czy SDK
-  odczytuje kanały, zapisuje je i wysyła własne dane na `PRIVATE_APP`.
-- [ ] **T-211. Lista kanałów i węzłów, tylko odczyt.** *Gotowe:* 6 kanałów z radia właściciela, zgodnie z oficjalną
+  Przez `meshtastic-sdk` (GPL-3.0 zaakceptowane 2026-12-29). Kod gotowy, bez usługi w tle: połączenie działa, gdy
+  aplikacja jest otwarta. Brakuje próby na telefonie.
+- [ ] **T-211. Lista kanałów i węzłów, tylko odczyt.** Kod gotowy; ThinkNode odczytany przez USB (6 kanałów,
+  79 węzłów). Brakuje sprawdzenia przez Bluetooth na telefonie. *Gotowe:* 6 kanałów z radia właściciela, zgodnie z oficjalną
   aplikacją.
 - [ ] **T-212. Wiadomości.** Odbiór i wysyłanie tekstu na wybranym kanale, historia na telefonie, stan dostarczenia.
 - [ ] **T-213. Tworzenie kanału.** Nazwa, losowy klucz, pierwsze wolne miejsce, kopia przed zmianą, QR, dołączanie.
@@ -51,8 +52,7 @@ Może iść równolegle z laboratorium, bo nie zależy od bramki 1. Zaczyna od T
 
 ## Etap 2: obrazy w aplikacji, z udawanym radiem (0 zł)
 
-- [ ] **T-201. Aplikacja z szablonu** w `android/`. Najpierw `docs/REQUIREMENTS.md` z tej specyfikacji. Sprawdź, czy
-  skrypty szablonu działają poza głównym katalogiem repo.
+- [x] **T-201. Aplikacja z szablonu** w głównym katalogu repo; `lab/` będzie obok.
 - [ ] **T-202. `:core:codec` w Kotlinie.** *Gotowe:* te same `vectors/` co w Pythonie, bajt w bajt.
 - [ ] **T-208. Zdjęcie:** aparat (CameraX) i systemowy wybór zdjęć (bez uprawnienia do galerii), kadrowanie, podgląd
   tego, co zostanie wysłane. *Kolejność:* przed T-203.

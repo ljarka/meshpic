@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- No cloud backup and no device transfer by default. Decide per app (docs/REQUIREMENTS.md, privacy). -->
+<!-- No cloud backup and no device transfer by default. Decide per app (docs/SPEC.md, privacy). -->
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="root" />

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_title">Radio</string>
+    <string name="radio_disconnect">Rozłącz</string>
+    <string name="radio_permission_title">Znajdź swoje radio</string>
+    <string name="radio_permission_body">Meshpic łączy się z radiem Meshtastic przez Bluetooth. Potrzebuje zgody, żeby je znaleźć.</string>
+    <string name="radio_permission_allow">Zezwól</string>
+    <string name="radio_search_failed_title">Nie można szukać</string>
+    <string name="radio_search_failed_body">Sprawdź, czy Bluetooth jest włączony, i spróbuj za chwilę.</string>
+    <string name="radio_search_again">Szukaj ponownie</string>
+    <string name="radio_searching_title">Szukam radia…</string>
+    <string name="radio_searching_body">Radio połączone z inną aplikacją jest niewidoczne. Najpierw rozłącz je tam.</string>
+    <string name="radio_signal">Sygnał %1$d dBm</string>
+    <string name="radio_connected">Połączono</string>
+    <string name="radio_reconnecting">Łączę ponownie…</string>
+    <string name="radio_unnamed">Radio bez nazwy</string>
+    <string name="radio_plugged_in">Podłączone do zasilania</string>
+    <string name="radio_battery">Bateria %1$d%%</string>
+    <string name="radio_firmware">Oprogramowanie %1$s</string>
+    <string name="radio_channels">Kanały</string>
+    <string name="radio_channel_unnamed">Kanał bez nazwy</string>
+    <string name="radio_channel_primary">Główny</string>
+    <string name="radio_channel_open">Bez szyfrowania</string>
+    <string name="radio_channel_public">Klucz publiczny, każdy może czytać</string>
+    <string name="radio_channel_private">Klucz prywatny</string>
+    <string name="radio_nodes">Węzły (%1$d)</string>
+    <string name="radio_node_direct">słyszany bezpośrednio</string>
+    <string name="radio_heard_now">przed chwilą</string>
+    <string name="radio_heard_minutes">%1$d min temu</string>
+    <string name="radio_heard_hours">%1$d godz. temu</string>
+    <string name="radio_heard_days">%1$d dni temu</string>
+    <string name="radio_failed_bluetooth">Bluetooth jest wyłączony.</string>
+    <string name="radio_failed_unreachable">Nie udało się połączyć. Podejdź bliżej i sprawdź PIN na ekranie radia.</string>
+    <string name="radio_failed_firmware">To oprogramowanie radia nie jest obsługiwane.</string>
+    <plurals name="radio_node_hops">
+        <item quantity="one">%1$d przeskok</item>
+        <item quantity="few">%1$d przeskoki</item>
+        <item quantity="many">%1$d przeskoków</item>
+        <item quantity="other">%1$d przeskoku</item>
+    </plurals>
+</resources>

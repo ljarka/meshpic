@@ -3,7 +3,7 @@ package com.github.ljarka.meshpic.core.ui.theme
 import androidx.compose.ui.graphics.Color
 
 // Brand palette. The ONLY place in the app with color literals: features read
-// MaterialTheme.colorScheme. Replace these from the "Design" section of docs/REQUIREMENTS.md.
+// MaterialTheme.colorScheme. Replace these from the "Design" section of docs/SPEC.md.
 
 internal val BrandPrimaryLight = Color(0xFF3F51B5)
 internal val BrandOnPrimaryLight = Color(0xFFFFFFFF)

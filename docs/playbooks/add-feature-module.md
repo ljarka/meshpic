@@ -22,7 +22,7 @@ Creates `feature/<name>/` with build file, `AGENTS.md`, `<Name>Navigation.kt` (r
 3. Need to open another feature's screen? Take a callback (`onOpenX: (id) -> Unit`) in your
    `NavGraphBuilder` extension; `:app` connects it to the other feature's route.
 4. Models shared by two modules → `:core:model`. A component used by two features → `:core:ui`.
-   Network → `:core:network`, persistence → `:core:database` (create them per BOOTSTRAP.md if missing).
+   Network → `:core:network`, persistence → `:core:database` (create them if missing).
 
 ## 3. UI and screenshots
 

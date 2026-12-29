@@ -43,12 +43,15 @@ android {
 
 dependencies {
     implementation(project(":core:model"))
+    implementation(project(":core:radio"))
     implementation(project(":core:ui"))
     // Features: the app shell is the only module allowed to depend on them.
     // scripts/new-feature.sh adds new ones below this line.
-    implementation(project(":feature:home"))
+    implementation(project(":feature:radio"))
 
     ksp(libs.hilt.android.compiler)
+    ksp(libs.kotlin.metadata.jvm)
+    annotationProcessor(libs.kotlin.metadata.jvm)
     implementation(libs.hilt.android)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

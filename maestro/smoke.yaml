@@ -5,5 +5,4 @@ appId: com.github.ljarka.meshpic
 name: Smoke — app starts
 ---
 - runFlow: subflows/open-app.yaml
-- assertVisible: "Home"
-- assertVisible: "Your app starts here"
+- assertVisible: "Find your radio|Looking for radios…|Can't search"

@@ -6,7 +6,7 @@
 
 ## Context
 
-What forces the decision: requirement (link REQUIREMENTS.md section), constraint, problem seen.
+What forces the decision: requirement (link SPEC.md section), constraint, problem seen.
 
 ## Decision
 

@@ -107,7 +107,7 @@ jobs:
           name: debug-apk
           path: app/build/outputs/apk/debug/*.apk
 
-  # Uncomment when the project gets a backend in server/ (docs/BOOTSTRAP.md, "Backend").
+  # Uncomment when the project gets a backend in server/.
   # Test on every runtime version you deploy to (playbook rule 7).
   # server:
   #   name: Server (Python ${{ matrix.python }})

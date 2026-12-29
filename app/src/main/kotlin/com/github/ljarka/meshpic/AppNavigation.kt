@@ -4,8 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
-import com.github.ljarka.meshpic.feature.home.HomeRoute
-import com.github.ljarka.meshpic.feature.home.homeScreen
+import com.github.ljarka.meshpic.feature.radio.RadioRoute
+import com.github.ljarka.meshpic.feature.radio.radioScreen
 
 /**
  * Root navigation graph: the only place that knows every feature. Each feature exposes a route
@@ -15,7 +15,7 @@ import com.github.ljarka.meshpic.feature.home.homeScreen
 @Composable
 fun AppNavHost(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
-    NavHost(navController = navController, startDestination = HomeRoute, modifier = modifier) {
-        homeScreen()
+    NavHost(navController = navController, startDestination = RadioRoute, modifier = modifier) {
+        radioScreen()
     }
 }

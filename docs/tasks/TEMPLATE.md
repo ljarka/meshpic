@@ -3,7 +3,7 @@
 **Status:** draft  
 **Modules:** `:feature:...`, `:core:...`  
 **Depends on:** T-..., ADR ....  
-**Requirement:** REQUIREMENTS.md F.. (link the section)
+**Requirement:** SPEC.md F.. (link the section)
 
 ## Summary
 
