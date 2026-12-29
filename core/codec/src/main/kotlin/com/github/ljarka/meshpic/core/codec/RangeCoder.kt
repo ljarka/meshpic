@@ -9,6 +9,14 @@ private const val CODE_BITS = 32
 /** Largest sum of frequencies the coder can handle. */
 internal const val MAX_TOTAL = 1 shl 16
 
+/** What to take away from the range before doubling it, or null while it is still wide enough. */
+private fun excess(low: Long, high: Long): Long? = when {
+    high < HALF -> 0L
+    low >= HALF -> HALF
+    low >= QUARTER && high < HALF + QUARTER -> QUARTER
+    else -> null
+}
+
 /** Integer arithmetic coder, the same bit for bit as `lab/meshpic_lab/rangecoder.py`. */
 internal class RangeEncoder {
     private var low = 0L
@@ -24,15 +32,16 @@ internal class RangeEncoder {
         val span = high - low + 1
         high = low + span * (start + size) / total - 1
         low += span * start / total
-        while (true) {
-            val offset = when {
-                high < HALF -> 0L.also { emit(0) }
-                low >= HALF -> HALF.also { emit(1) }
-                low >= QUARTER && high < HALF + QUARTER -> QUARTER.also { pending++ }
-                else -> return
+        var offset = excess(low, high)
+        while (offset != null) {
+            when (offset) {
+                0L -> emit(0)
+                HALF -> emit(1)
+                else -> pending++
             }
             low = (low - offset) * 2
             high = (high - offset) * 2 + 1
+            offset = excess(low, high)
         }
     }
 
@@ -78,16 +87,12 @@ internal class RangeDecoder(private val data: ByteArray) {
         val span = high - low + 1
         high = low + span * (start + size) / total - 1
         low += span * start / total
-        while (true) {
-            val offset = when {
-                high < HALF -> 0L
-                low >= HALF -> HALF
-                low >= QUARTER && high < HALF + QUARTER -> QUARTER
-                else -> return
-            }
+        var offset = excess(low, high)
+        while (offset != null) {
             low = (low - offset) * 2
             high = (high - offset) * 2 + 1
             code = (code - offset) * 2 + bit()
+            offset = excess(low, high)
         }
     }
 
